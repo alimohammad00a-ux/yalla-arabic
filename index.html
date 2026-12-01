@@ -4957,11 +4957,19 @@ function audioCtx(){
 }
 function loadBank(){
   if(bankLoading)return bankLoading;
-  bankLoading=Promise.all([
-    fetch('audio/index.json').then(function(r){if(!r.ok)throw new Error('index');return r.json();}),
-    fetch('audio/bank.mp3').then(function(r){if(!r.ok)throw new Error('bank');return r.arrayBuffer();})
-  ]).then(function(x){IDX=x[0];BIN=x[1];}).catch(function(e){bankLoading=null;throw e;});
+  bankLoading=fetch('audio/index.json').then(function(r){if(!r.ok)throw new Error('index');return r.json();}).then(function(j){IDX=j;}).catch(function(e){bankLoading=null;throw e;});
   return bankLoading;
+}
+var inflight={};
+function clipBytes(e){
+  if(BIN)return Promise.resolve(BIN.slice(e[0],e[0]+e[1]));
+  var k=e[0];if(inflight[k])return inflight[k];
+  inflight[k]=fetch('audio/bank.mp3',{headers:{'Range':'bytes='+e[0]+'-'+(e[0]+e[1]-1)}}).then(function(r){
+    if(r.status===206)return r.arrayBuffer();
+    if(r.status===200)return r.arrayBuffer().then(function(buf){BIN=buf;return buf.slice(e[0],e[0]+e[1]);});
+    throw new Error('bank');
+  }).then(function(b){delete inflight[k];return b;},function(err){delete inflight[k];throw err;});
+  return inflight[k];
 }
 function decodeBuf(c,buf){
   return new Promise(function(res,rej){
@@ -4981,7 +4989,7 @@ function playClip(text,done,fail){
   loadBank().then(function(){
     var e=IDX[fnv(text)];
     if(!e)throw new Error('missing');
-    var key=fnv(text);if(DEC[key])return DEC[key];return decodeBuf(c,BIN.slice(e[0],e[0]+e[1])).then(function(b){DEC[key]=b;return b;});
+    var key=fnv(text);if(DEC[key])return DEC[key];return clipBytes(e).then(function(raw){return decodeBuf(c,raw);}).then(function(b){DEC[key]=b;return b;});
   }).then(function(buf){
     if(tok!==clipTok)return;
     var n=c.createBufferSource();
