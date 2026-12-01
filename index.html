@@ -5008,6 +5008,10 @@ function warm(text){
   try{var c=audioCtx();if(!c)return;var key=fnv(text);if(DEC[key])return;
   loadBank().then(function(){var e=IDX[key];if(!e||DEC[key])return;return clipBytes(e).then(function(raw){return decodeBuf(c,raw);}).then(function(b){DEC[key]=b;});}).catch(function(){});}catch(e){}
 }
+function speakTwice(w){
+  stopAll();var my=seqId;
+  playClip(w,function(){setTimeout(function(){if(my===seqId)playClip(w,null,function(){});},700);},function(){speakDevice(w);});
+}
 function speakSeq(texts){
   stopAll();
   var my=seqId,i=0;Seqing=true;
@@ -5373,7 +5377,7 @@ function renderListen(){
   }else if(Ls.state==='play'){
     var q=Ls.qs[Ls.pos];
     h+='<div class="dots">'+Ls.qs.map(function(_,i){return '<i class="'+(i<Ls.pos?'on':i===Ls.pos?'cur':'')+'"></i>';}).join('')+'</div>';
-    h+='<div class="panel"><div class="q-center"><div class="lbl">'+(q.type==='meaning'?'What does it mean?':'Which spelling did you hear?')+'</div>'+bigPlay(q.c[0],'lplay')+'</div><div class="opts">';
+    h+='<div class="panel"><div class="q-center"><div class="lbl">'+(q.type==='meaning'?'What does it mean?':'Which spelling did you hear?')+'</div>'+bigPlay(q.c[0],'lplay')+'<div class="note" style="margin-top:0">Tap to hear the word twice</div></div><div class="opts">';
     q.opts.forEach(function(o,i){
       var cls='opt'+(q.type==='spelling'?' ar':'');
       if(Ls.picked>=0){if(o.ok)cls+=' right';else if(i===Ls.picked)cls+=' wrong';}
@@ -5614,7 +5618,7 @@ $('#view').addEventListener('click',function(e){
   else if(a==='gback'){G.view='menu';renderGames();try{window.scrollTo(0,0);}catch(e){}}
   else if(a==='mspeak'){speak(M.pairs[+el.getAttribute('data-p')][0]);}
   else if(a==='lstart'){startListen();renderListen();}
-  else if(a==='lplay'){speak(Ls.qs[Ls.pos].c[0]);}
+  else if(a==='lplay'){speakTwice(Ls.qs[Ls.pos].c[0]);}
   else if(a==='lpick'){if(Ls.picked<0){Ls.picked=+el.getAttribute('data-i');if(Ls.qs[Ls.pos].opts[Ls.picked].ok)Ls.score++;renderListen();}}
   else if(a==='lnext'){if(Ls.pos===Ls.qs.length-1){Ls.state='done';markPracticed();}else{Ls.pos++;Ls.picked=-1;}renderListen();}
   else if(a==='fstart'){startFill();renderFill();}
