@@ -1,0 +1,5665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yalla Arabic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Reem+Kufi:wght@500;700&family=Bitter:wght@600;700;800&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow column like a phone app. Home is a grid of topic tiles; each topic opens a word list with cards and a match game. Bottom tabs: Topics, Stories, Games. */
+:root{
+  --bg:#F4ECDD; --surface:#FFFBF2; --surface2:#EBDFC9; --fg:#241A12; --muted:#6B5B4B; --line:#D6C5A8; --ink:#241A12;
+  --accent:#A8242B; --on-accent:#FFF8EC; --green:#1F6B43; --hl:#E8B02E;
+  --good:#1F6B43; --good-bg:#DDEBD2; --bad:#A3321F; --bad-bg:#F6D9CF;
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='11' y='11' width='22' height='22' fill='none' stroke='white' stroke-opacity='.13' stroke-width='1.5'/%3E%3Crect x='11' y='11' width='22' height='22' transform='rotate(45 22 22)' fill='none' stroke='white' stroke-opacity='.13' stroke-width='1.5'/%3E%3C/svg%3E");
+  --mosaic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%23F4ECDD'/%3E%3Cpath d='M14 0L28 14L14 28L0 14Z' fill='%23A8242B'/%3E%3Cpath d='M14 5L23 14L14 23L5 14Z' fill='%231F6B43'/%3E%3Cpath d='M14 10L18 14L14 18L10 14Z' fill='%23E8B02E'/%3E%3Crect width='4' height='4' fill='%231F6B43'/%3E%3Crect x='24' width='4' height='4' fill='%231F6B43'/%3E%3Crect y='24' width='4' height='4' fill='%231F6B43'/%3E%3Crect x='24' y='24' width='4' height='4' fill='%231F6B43'/%3E%3C/svg%3E");
+  --t0:#A8242B; --t1:#1F6B43; --t2:#2A7F57; --t3:#8C1D2C; --t4:#A8242B; --t5:#1F6B43; --t6:#2A7F57; --t7:#8C1D2C;
+  --font-ui:'Karla',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-hd:'Bitter',Georgia,'Times New Roman',serif;
+  --font-ar:'Scheherazade New','Noto Naskh Arabic','Geeza Pro','Segoe UI',Tahoma,Arial,serif;
+  --font-kufi:'Reem Kufi','Noto Naskh Arabic',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A140F; --surface:#251D16; --surface2:#31271E; --fg:#F2E8D8; --muted:#B5A58F; --line:#4A3C2E; --ink:#F2E8D8;
+    --accent:#E5736B; --on-accent:#1A140F; --hl:#E8B02E; --green:#6FC08F;
+    --good:#8FD19A; --good-bg:#223A27; --bad:#F2A090; --bad-bg:#442219;
+    --t0:#93252B; --t1:#1C5E3C; --t2:#26704D; --t3:#7A1D2B; --t4:#93252B; --t5:#1C5E3C; --t6:#26704D; --t7:#7A1D2B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A140F; --surface:#251D16; --surface2:#31271E; --fg:#F2E8D8; --muted:#B5A58F; --line:#4A3C2E; --ink:#F2E8D8;
+  --accent:#E5736B; --on-accent:#1A140F; --hl:#E8B02E; --green:#6FC08F;
+  --good:#8FD19A; --good-bg:#223A27; --bad:#F2A090; --bad-bg:#442219;
+  --t0:#93252B; --t1:#1C5E3C; --t2:#26704D; --t3:#7A1D2B; --t4:#93252B; --t5:#1C5E3C; --t6:#26704D; --t7:#7A1D2B; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-ui);font-size:17px;line-height:1.5;margin:0;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-hd);letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.35rem}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:3px double var(--line)}
+header .wrap:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.stamp{font-family:var(--font-kufi);font-weight:700;font-size:1.55rem;line-height:1;color:var(--on-accent);background:var(--accent);width:48px;height:48px;border-radius:50% 50% 50% 8px;display:grid;place-items:center;padding-bottom:4px}
+.brand b{display:block;font-family:var(--font-hd);font-weight:800;font-size:1.2rem;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.8rem;line-height:1.2;margin-top:2px}
+.streak{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:6px;padding:5px 10px;font-weight:700;font-size:.85rem;white-space:nowrap;background:var(--surface)}
+.streak svg{width:15px;height:15px;fill:var(--accent)}
+.prefs{display:flex;gap:16px;padding-top:0;padding-bottom:8px}
+.tog{border:0;background:transparent;color:var(--muted);padding:2px 0;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid transparent}
+.tog::before{content:"";width:9px;height:9px;border-radius:2px;border:1.5px solid var(--muted);transform:rotate(45deg)}
+.tog[aria-pressed="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tog[aria-pressed="true"]::before{background:var(--accent);border-color:var(--accent)}
+main.wrap{padding-top:16px;padding-bottom:140px}
+.meter{margin-bottom:14px}
+.meter-l{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:700}
+.meter-l b{color:var(--fg);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.fc-wrap{position:relative}
+.fc{display:block;width:100%;min-height:300px;background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:46px 20px 24px;text-align:center;box-shadow:5px 5px 0 var(--ink);outline:1px solid var(--line);outline-offset:-8px}
+.fc>span{display:block}
+.fc .ar{font-family:var(--font-ar);font-weight:500;font-size:clamp(2.1rem,10.5vw,3rem);line-height:1.8;direction:rtl}
+.fc.back .ar{font-size:clamp(1.7rem,8vw,2.3rem)}
+.fc .tr{color:var(--muted);font-weight:600;margin-top:2px}
+.fc .en{font-family:var(--font-hd);font-size:1.5rem;font-weight:700;margin-top:12px;text-wrap:balance}
+.fc .hint{color:var(--muted);font-size:.85rem;margin-top:26px}
+.fc .ex{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.fc .ex .ar{font-size:1.35rem;line-height:2}
+.fc .ex .exen{color:var(--muted);font-size:.9rem}
+.snd{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:var(--surface2);display:grid;place-items:center;color:var(--ink);text-decoration:none;z-index:1}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd.sm{position:static;width:38px;height:38px;flex:none}
+.row{display:flex;gap:10px;margin-top:16px}
+.row>*{flex:1}
+.btn{border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:12px 16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:8px 12px;min-height:42px;font-size:.92rem;box-shadow:2px 2px 0 var(--ink)}
+.btn[aria-pressed="true"]{background:var(--hl);color:#241A12}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.panel{background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:18px;box-shadow:4px 4px 0 var(--line)}
+.lbl{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big-en{font-family:var(--font-hd);font-size:1.35rem;font-weight:700;margin-top:6px;text-wrap:balance}
+.zone{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;min-height:64px;padding:10px;border-radius:8px;margin-top:12px}
+.zone.ans{background:var(--surface2);border:2px dashed var(--line)}
+.zone.ans.ok{border-style:solid;border-color:var(--good);background:var(--good-bg)}
+.zone.ans.no{border-style:solid;border-color:var(--bad);background:var(--bad-bg)}
+.chip{font-family:var(--font-ar);font-weight:500;font-size:1.35rem;line-height:1.9;padding:2px 14px;border-radius:6px;border:1.5px solid var(--ink);background:var(--surface);box-shadow:2px 2px 0 var(--ink)}
+.msg{margin-top:12px;font-weight:700}
+.msg.good{color:var(--good)}
+.msg.bad{color:var(--bad)}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots i{flex:1;height:8px;border-radius:2px;background:var(--surface2);border:1px solid var(--line)}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.dots i.cur{background:var(--hl);border-color:var(--hl)}
+.q-ar{font-family:var(--font-ar);font-weight:500;font-size:clamp(2rem,10vw,2.8rem);line-height:1.8;direction:rtl;text-align:center}
+.q-center{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:12px 16px;text-align:left;font-weight:700;min-height:54px;box-shadow:2px 2px 0 var(--ink)}
+.opt.ar{font-family:var(--font-ar);font-size:1.5rem;font-weight:500;text-align:center;direction:rtl;line-height:1.8;padding:4px 16px}
+.opt.right{border-color:var(--good);background:var(--good-bg);color:var(--good);box-shadow:2px 2px 0 var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);box-shadow:2px 2px 0 var(--bad)}
+.opt:disabled{cursor:default}
+.score{font-family:var(--font-hd);font-size:3.2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pill{background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:3px 10px;font-size:.88rem;font-weight:600}
+.pills.left{justify-content:flex-start}
+.pills .lead-l{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:2px}
+.note{color:var(--muted);font-size:.88rem;margin-top:8px}
+.lead{color:var(--muted);margin-bottom:14px}
+.slist{display:grid;gap:10px}
+.sitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:13px 15px;box-shadow:3px 3px 0 var(--line)}
+.sitem .st{flex:1;min-width:0}
+.sitem .st b{display:block;font-family:var(--font-hd);font-weight:700}
+.sitem .st small{color:var(--muted);font-weight:600}
+.sitem .sar{font-family:var(--font-kufi);font-weight:500;font-size:1.25rem;direction:rtl;color:var(--accent);text-align:right;max-width:42%}
+.sitem .chk{width:22px;height:22px;flex:none;color:var(--good)}
+.sitem .chk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.back{border:0;background:transparent;font-weight:700;color:var(--accent);padding:4px 0;margin-bottom:8px;display:inline-flex;align-items:center;gap:4px}
+.s-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.s-head .sar{font-family:var(--font-kufi);font-weight:500;font-size:1.35rem;color:var(--accent);direction:rtl}
+.story{display:grid;gap:4px;margin-top:12px}
+.sent{direction:rtl;font-family:var(--font-ar);font-weight:500;font-size:1.45rem;line-height:2.2;margin:0}
+.w{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;border:0;background:transparent;padding:0 3px;border-radius:4px;border-bottom:2px dotted var(--muted)}
+.w.on{background:var(--hl);color:#241A12;border-bottom-color:transparent}
+.trl{color:var(--muted);font-size:.95rem;margin:-6px 0 8px}
+.gloss{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--surface2);border:2px solid var(--ink)}
+.gloss.stick{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.gloss.muted{color:var(--muted)}
+.g-top{display:flex;align-items:center;gap:12px}
+.g-top .ar{font-family:var(--font-ar);font-weight:500;font-size:1.6rem;line-height:1.6}
+.g-top .mn{font-weight:700;flex:1;min-width:0;font-size:1.05rem}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:grid;gap:10px;align-content:start;min-width:0}
+.mi{min-height:64px;border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:10px 12px;font-weight:700;text-align:center;line-height:1.35;overflow-wrap:anywhere;box-shadow:2px 2px 0 var(--ink)}
+.mi.ar{font-family:var(--font-ar);font-weight:500;font-size:1.3rem;direction:rtl;line-height:1.8}
+.mi.sel{background:var(--hl);color:#241A12}
+.mi.ok{border-color:var(--good);background:var(--good-bg);color:var(--good);box-shadow:none}
+.mi.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.mi:disabled{cursor:default}
+.mrow{display:flex;gap:6px;align-items:center}
+.mrow .mi{flex:1;min-width:0}
+.bigplay{width:88px;height:88px;border-radius:50%;border:2px solid var(--ink);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+.bigplay svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gapline{direction:rtl;font-family:var(--font-ar);font-weight:500;font-size:1.6rem;line-height:2.2;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;text-align:center;margin:6px 0 16px}
+.blank{min-width:70px;border-bottom:3px solid var(--accent)}
+.blank.ok{color:var(--good);border-color:var(--good)}
+.blank.no{color:var(--bad);border-color:var(--bad)}
+.center{text-align:center}
+.mt{margin-top:14px}
+/* topics home */
+.hello{margin-bottom:16px}
+.hello h1{font-size:1.7rem;line-height:1.15}
+.hello p{color:var(--muted);margin-top:4px}
+.today{display:flex;align-items:center;gap:14px;background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:14px;margin-bottom:18px;box-shadow:4px 4px 0 var(--ink)}
+.today .tx{flex:1;min-width:0}
+.today .tx b{font-family:var(--font-hd);display:block;font-size:1.05rem}
+.today .tx span{color:var(--muted);font-size:.9rem}
+.today .btn{flex:none;min-height:46px;padding:8px 16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;overflow:hidden;text-align:left;border:2px solid var(--ink);border-radius:10px;padding:14px 14px 12px;min-height:150px;color:#FFF8EC;background-color:var(--tc);background-image:var(--pat);background-size:44px 44px;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.tile:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.tile .tar{font-family:var(--font-kufi);font-weight:700;font-size:1.45rem;line-height:1.45;direction:rtl;text-align:right}
+.tile .ten{font-family:var(--font-hd);font-weight:700;font-size:1.02rem;line-height:1.2}
+.tile .tct{font-size:.82rem;opacity:.9;margin-top:2px}
+.tile .tbar{height:6px;background:rgba(255,248,236,.28);border-radius:2px;margin-top:8px;overflow:hidden}
+.tile .tbar i{display:block;height:100%;background:#FFF8EC}
+.thead{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:10px;padding:16px;background-color:var(--tc);background-image:var(--pat);background-size:44px 44px;color:#FFF8EC;box-shadow:4px 4px 0 var(--ink);margin-bottom:14px}
+.thead .tar{font-family:var(--font-kufi);font-weight:700;font-size:1.9rem;line-height:1.5;direction:rtl}
+.thead h2{margin-top:2px}
+.thead p{opacity:.92;font-size:.92rem;margin-top:2px}
+.wl{display:grid;border:2px solid var(--ink);border-radius:10px;background:var(--surface);overflow:hidden;margin-top:6px}
+.wi{border-bottom:1px solid var(--line)}
+.wi:last-child{border-bottom:0}
+.wh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:10px 14px}
+.wh .we{flex:1;min-width:0;font-weight:600}
+.wh .wa{font-family:var(--font-ar);font-weight:500;font-size:1.3rem;direction:rtl;line-height:1.7;max-width:50%;text-align:right}
+.wh .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.wh .dot.on{background:var(--good);border-color:var(--good)}
+.wd{padding:2px 14px 14px;display:grid;gap:8px;background:var(--surface2)}
+.wd .top{display:flex;align-items:center;gap:10px;padding-top:10px}
+.wd .tr{flex:1;color:var(--muted);font-weight:600}
+.wd .exa{font-family:var(--font-ar);font-size:1.25rem;direction:rtl;line-height:1.9}
+.wd .exe{color:var(--muted);font-size:.9rem;margin-top:-6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px}
+.chipb{flex:none;border:1.5px solid var(--ink);background:var(--surface);border-radius:6px;padding:6px 12px;font-weight:700;font-size:.88rem;white-space:nowrap}
+.chipb.on{background:var(--ink);color:var(--bg)}
+.sec{font-family:var(--font-hd);font-weight:700;font-size:1.05rem;margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+.sec::after{content:"";flex:1;border-top:2px solid var(--line)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:2px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.nav .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:0;padding-bottom:4px}
+.tab{border:0;background:transparent;padding:8px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.76rem;font-weight:700;color:var(--muted);min-height:56px;border-top:4px solid transparent;margin-top:-2px}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="page"]{color:var(--fg);border-top-color:var(--accent)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:.9rem;z-index:9;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+
+/* clearer Arabic for learners: Scheherazade New is large and open, so sizes go up */
+.fc .ar{font-size:clamp(2.7rem,13vw,3.9rem);font-weight:600;line-height:1.6}
+.fc.back .ar{font-size:clamp(2.2rem,10.5vw,3.1rem)}
+.fc .ex .ar{font-size:1.75rem;line-height:1.8;font-weight:500}
+.q-ar{font-size:clamp(2.6rem,13vw,3.6rem);font-weight:600;line-height:1.6}
+.opt.ar{font-size:1.95rem;line-height:1.55;font-weight:500}
+.chip{font-size:1.75rem;line-height:1.6}
+.sent{font-size:1.9rem;line-height:2;font-weight:500}
+.g-top .ar{font-size:2.1rem;line-height:1.4}
+.mi.ar{font-size:1.7rem;line-height:1.5;font-weight:600}
+.gapline{font-size:2.05rem;line-height:1.9}
+.wh .wa{font-size:1.7rem;line-height:1.5;font-weight:600}
+.wd .exa{font-size:1.65rem;line-height:1.7}
+.mosaic{height:14px;background:var(--mosaic);background-size:28px 28px;background-repeat:repeat-x;border-bottom:2px solid var(--ink)}
+.stamp{background:var(--accent)}
+.streak svg{fill:var(--green)}
+.tile::before,.thead::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--mosaic);background-size:24px 24px;border-bottom:2px solid var(--ink)}
+.tile{padding-top:26px}
+.thead{padding-top:30px}
+.tile .tar{font-size:1.75rem;line-height:1.35;font-weight:700}
+.tab[aria-current="page"]{border-top-color:var(--green)}
+.nav{border-top:0;box-shadow:0 -2px 0 var(--ink)}
+.nav::before{content:"";display:block;height:8px;background:var(--mosaic);background-size:16px 16px;border-bottom:2px solid var(--ink)}
+.btn.green{background:var(--green);color:#FFF8EC}
+.today{border-left:10px solid var(--green)}
+.bar i{background:var(--green)}
+.dots i.on{background:var(--green);border-color:var(--green)}
+.sec::after{border-top:3px dotted var(--green)}
+
+.search{width:100%;border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:12px 14px;font:inherit;color:var(--fg);margin-bottom:14px;box-shadow:3px 3px 0 var(--line)}
+.search::placeholder{color:var(--muted)}
+.wod{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink);border-right:10px solid var(--accent)}
+.wod .wt{flex:1;min-width:0}
+.wod .wa{font-family:var(--font-ar);font-size:2.2rem;font-weight:600;line-height:1.5;direction:rtl}
+.wod .we{font-family:var(--font-hd);font-weight:700}
+.wod .wsub{color:var(--muted);font-size:.85rem}
+.spelled{display:block;min-height:76px;font-family:var(--font-ar);font-size:2.8rem;font-weight:600;line-height:1.7;text-align:center;direction:rtl}
+.tiles2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;margin-top:6px}
+.tl{width:56px;height:60px;border:2px solid var(--ink);background:var(--surface);border-radius:8px;font-family:var(--font-ar);font-size:2rem;font-weight:600;box-shadow:3px 3px 0 var(--ink);line-height:1}
+.tl:disabled{opacity:.25;box-shadow:none}
+.say .wh .wa{max-width:100%;font-size:1.55rem}
+.say .wh{padding:12px 14px}
+.confetti{position:relative;height:0;overflow:visible;pointer-events:none}
+.confetti i{position:absolute;top:-14px;width:12px;height:12px;background:var(--cc);transform:rotate(45deg);animation:fall 1.9s ease-in forwards;opacity:1}
+@keyframes fall{to{transform:translateY(300px) rotate(405deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="mosaic"></div>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="stamp" lang="ar">يلا</span><div><b>Yalla</b><small>Arabic, a little every day</small></div></div>
+    <div class="streak" id="streak"></div>
+  </div>
+  <div class="wrap prefs">
+    <button class="tog" id="pHar" aria-pressed="true"></button>
+    <button class="tog" id="pTr" aria-pressed="false">Transliteration</button>
+  </div>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <button class="tab" data-tab="topics"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Topics</button>
+    <button class="tab" data-tab="stories"><svg viewBox="0 0 24 24"><path d="M12 7v12M12 7c-2-1.5-5-2-8-2v12c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2z"/></svg>Stories</button>
+    <button class="tab" data-tab="games"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Games</button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- Content ---------- */
+// card = [arabic, transliteration, english, example arabic, example english, other meanings[], note]
+var DECKS=[
+{
+"id": "use",
+"name": "Everyday words",
+"ar": "كَلِمَاتٌ لِلِاسْتِخْدَامِ",
+"sub": "The small words you will hear all day",
+"cards": [
+[
+"أَنَا",
+"ana",
+"I",
+"أَنَا طَالِب",
+"I am a student",
+[],
+""
+],
+[
+"إِنْتَ",
+"inta",
+"you (to a man)",
+"إِنْتَ وَيْن؟",
+"Where are you?",
+[],
+"إِنْتِي for a woman."
+],
+[
+"هُوَ",
+"huwwe",
+"he",
+"هُوَ بِالشُّغُل",
+"He is at work",
+[
+"it"
+],
+""
+],
+[
+"هِيَ",
+"hiyye",
+"she",
+"هِيَ بِالبَيْت",
+"She is at home",
+[
+"it"
+],
+""
+],
+[
+"نَحْنُ",
+"naḥnu",
+"we",
+"نَحْنُ مَعَ بَعْض",
+"We are together",
+[],
+""
+],
+[
+"بَيْت",
+"bayt",
+"house",
+"هٰذَا بَيْتٌ كَبِيرٌ",
+"This is a big house",
+[
+"home",
+"a line of poetry"
+],
+""
+],
+[
+"يَوْم",
+"yawm",
+"day",
+"يَوْمٌ سَعِيدٌ",
+"Have a happy day",
+[
+"a date"
+],
+""
+],
+[
+"كِتَاب",
+"kitāb",
+"book",
+"",
+"",
+[
+"a letter"
+],
+""
+],
+[
+"كَبِير",
+"kabīr",
+"big",
+"",
+"",
+[
+"old (in age)",
+"important",
+"senior"
+],
+"كَبِير also means \"the elder\" in a group."
+],
+[
+"صَغِير",
+"ṣaghīr",
+"small",
+"",
+"",
+[
+"young",
+"little"
+],
+""
+],
+[
+"هَلَّأ",
+"halla",
+"now",
+"هَلَّأ بَجِي",
+"I'm coming now",
+[
+"right now"
+],
+""
+],
+[
+"بُكْرَا",
+"bukra",
+"tomorrow",
+"بُكْرَا عِنْدِي اجْتِمَاع",
+"Tomorrow I have a meeting",
+[],
+""
+],
+[
+"مْبَارِح",
+"mbāriḥ",
+"yesterday",
+"",
+"",
+[],
+""
+],
+[
+"اليَوْم",
+"el-yawm",
+"today",
+"",
+"",
+[],
+""
+],
+[
+"بَعْدِين",
+"baʿdēn",
+"later",
+"",
+"",
+[
+"afterwards",
+"then"
+],
+""
+],
+[
+"دَايْمًا",
+"dāyman",
+"always",
+"",
+"",
+[],
+""
+],
+[
+"أَحْيَانًا",
+"aḥyānan",
+"sometimes",
+"",
+"",
+[],
+""
+],
+[
+"مَا بَعْرِف",
+"mā baʿrif",
+"I don't know",
+"مَا بَعْرِف شُو بَدِّي",
+"I don't know what I want",
+[],
+""
+],
+[
+"هُون",
+"hōn",
+"here",
+"",
+"",
+[],
+"Formal Arabic says هُنَا."
+],
+[
+"هُونِيك",
+"hōnīk",
+"there",
+"",
+"",
+[],
+"Formal Arabic says هُنَاك."
+],
+[
+"قَرِيب",
+"qarīb",
+"near",
+"",
+"",
+[
+"close",
+"relative (family)"
+],
+""
+],
+[
+"بَعِيد",
+"baʿīd",
+"far",
+"",
+"",
+[
+"distant"
+],
+""
+],
+[
+"فَوْق",
+"fōq",
+"up",
+"",
+"",
+[
+"above",
+"upstairs"
+],
+""
+],
+[
+"تَحْت",
+"taḥt",
+"down",
+"",
+"",
+[
+"under",
+"downstairs"
+],
+""
+],
+[
+"جُوَّا",
+"jawwā",
+"inside",
+"",
+"",
+[],
+"Opposite of بَرَّا."
+],
+[
+"بَرَّا",
+"barrā",
+"outside",
+"",
+"",
+[
+"abroad"
+],
+""
+],
+[
+"قُدَّام",
+"quddām",
+"in front",
+"",
+"",
+[
+"ahead"
+],
+""
+],
+[
+"وَرَا",
+"warā",
+"behind",
+"",
+"",
+[],
+""
+],
+[
+"عِنْدِي",
+"ʿindī",
+"I have",
+"عِنْدِي سُؤَال",
+"I have a question",
+[
+"at my place"
+],
+""
+],
+[
+"مَا فِي",
+"mā fī",
+"there isn't",
+"مَا فِي مَاء",
+"There is no water",
+[
+"there is no"
+],
+"فِي alone means \"there is\"."
+],
+[
+"كْتِير",
+"ktīr",
+"a lot",
+"شُكْرًا كْتِير",
+"Thanks a lot",
+[
+"very",
+"many",
+"too much"
+],
+""
+],
+[
+"شْوَيّ",
+"shwayy",
+"a little",
+"شْوَيّ شْوَيّ",
+"Little by little",
+[
+"a bit",
+"slowly",
+"for a moment"
+],
+""
+],
+[
+"بَدِّي",
+"baddī",
+"I want",
+"بَدِّي قَهْوَة",
+"I want coffee",
+[
+"I need",
+"I would like",
+"I'm going to (before a verb)"
+],
+"بَدِّي أَرُوح can mean \"I want to go\" or \"I'm going to go\"."
+],
+[
+"خَلَص",
+"khalaṣ",
+"done",
+"",
+"",
+[
+"enough",
+"that's it",
+"okay, fine"
+],
+""
+],
+[
+"هَيْك",
+"hēk",
+"like this",
+"",
+"",
+[
+"so",
+"in this way"
+],
+""
+],
+[
+"شِي",
+"shī",
+"something",
+"بَدِّي شِي",
+"I want something",
+[
+"anything",
+"a thing"
+],
+""
+],
+[
+"كُلّ",
+"kull",
+"every",
+"كُلّ يَوْم",
+"Every day",
+[
+"all",
+"each"
+],
+""
+],
+[
+"رَاح",
+"rāḥ",
+"he went",
+"رَاح عَ الشُّغُل",
+"He went to work",
+[
+"he is going to"
+],
+""
+],
+[
+"إِجَا",
+"ija",
+"he came",
+"إِجَا بَكِّير",
+"He came early",
+[],
+""
+],
+[
+"أَكَل",
+"akal",
+"he ate",
+"",
+"",
+[],
+""
+],
+[
+"شَرِب",
+"shirib",
+"he drank",
+"",
+"",
+[],
+""
+],
+[
+"نَام",
+"nām",
+"he slept",
+"",
+"",
+[],
+""
+],
+[
+"حَكَى",
+"ḥaka",
+"he spoke",
+"حَكَى مَعِي",
+"He spoke with me",
+[
+"he told"
+],
+""
+],
+[
+"شَاف",
+"shāf",
+"he saw",
+"",
+"",
+[
+"he looked"
+],
+""
+],
+[
+"سَمِع",
+"samiʿ",
+"he heard",
+"",
+"",
+[
+"he listened"
+],
+""
+],
+[
+"فَهِم",
+"fahim",
+"he understood",
+"",
+"",
+[],
+""
+],
+[
+"أَخَد",
+"akhad",
+"he took",
+"",
+"",
+[
+"he got"
+],
+""
+],
+[
+"عَطَى",
+"ʿaṭa",
+"he gave",
+"",
+"",
+[],
+""
+],
+[
+"فَتَح",
+"fataḥ",
+"he opened",
+"",
+"",
+[
+"he turned on"
+],
+""
+],
+[
+"سَكَّر",
+"sakkar",
+"he closed",
+"",
+"",
+[
+"he turned off",
+"he blocked"
+],
+""
+]
+]
+},
+{
+"id": "kitchen",
+"name": "Kitchen",
+"ar": "المَطْبَخ",
+"sub": "Pots, plates and everything on the stove",
+"cards": [
+[
+"مَطْبَخ",
+"maṭbakh",
+"kitchen",
+"",
+"",
+[],
+""
+],
+[
+"صَحْن",
+"ṣaḥn",
+"plate",
+"",
+"",
+[
+"dish",
+"bowl"
+],
+""
+],
+[
+"طَبَق",
+"ṭabaq",
+"dish",
+"",
+"",
+[
+"plate",
+"a course of a meal"
+],
+""
+],
+[
+"كَاسَة",
+"kāse",
+"glass",
+"كَاسَة مَاء",
+"A glass of water",
+[
+"cup"
+],
+""
+],
+[
+"فِنْجَان",
+"finjān",
+"small cup",
+"",
+"",
+[
+"coffee cup"
+],
+""
+],
+[
+"مِلْعَقَة",
+"milʿaqa",
+"spoon",
+"",
+"",
+[],
+""
+],
+[
+"شَوْكَة",
+"shōke",
+"fork",
+"",
+"",
+[],
+""
+],
+[
+"سِكِّين",
+"sikkīn",
+"knife",
+"",
+"",
+[],
+""
+],
+[
+"طَنْجَرَة",
+"ṭanjara",
+"cooking pot",
+"",
+"",
+[],
+""
+],
+[
+"مِقْلَاة",
+"miqlāye",
+"frying pan",
+"",
+"",
+[],
+""
+],
+[
+"غَاز",
+"ghāz",
+"gas",
+"",
+"",
+[
+"stove",
+"cooker"
+],
+""
+],
+[
+"فُرْن",
+"furn",
+"oven",
+"الفُرْن سَاخِن",
+"The oven is hot",
+[
+"bakery"
+],
+""
+],
+[
+"ثَلَّاجَة",
+"thallāje",
+"fridge",
+"",
+"",
+[
+"refrigerator"
+],
+""
+],
+[
+"غَسَّالَة",
+"ghassāle",
+"washing machine",
+"",
+"",
+[],
+""
+],
+[
+"صِينِيَّة",
+"ṣīniyye",
+"tray",
+"",
+"",
+[
+"baking tray",
+"a serving tray"
+],
+""
+],
+[
+"إِبْرِيق",
+"ibrīq",
+"jug",
+"",
+"",
+[
+"kettle",
+"teapot"
+],
+""
+],
+[
+"مِلْح",
+"milḥ",
+"salt",
+"",
+"",
+[],
+""
+],
+[
+"سُكَّر",
+"sukkar",
+"sugar",
+"",
+"",
+[
+"diabetes"
+],
+""
+],
+[
+"فُلْفُل",
+"fulful",
+"pepper",
+"",
+"",
+[],
+""
+],
+[
+"زَيْت",
+"zayt",
+"oil",
+"",
+"",
+[
+"olive oil"
+],
+""
+],
+[
+"بَهَارَات",
+"bahārāt",
+"spices",
+"",
+"",
+[],
+""
+],
+[
+"ثُوم",
+"thūm",
+"garlic",
+"",
+"",
+[],
+""
+],
+[
+"بَصَل",
+"baṣal",
+"onion",
+"",
+"",
+[],
+""
+],
+[
+"بَنْدُورَة",
+"bandūra",
+"tomato",
+"",
+"",
+[],
+"Formal Arabic says طَمَاطِم."
+],
+[
+"بَطَاطَا",
+"baṭāṭa",
+"potato",
+"",
+"",
+[],
+""
+],
+[
+"بَيْض",
+"bayḍ",
+"eggs",
+"بَيْض مَقْلِيّ",
+"Fried eggs",
+[],
+""
+],
+[
+"رُزّ",
+"ruzz",
+"rice",
+"",
+"",
+[],
+""
+],
+[
+"جُبْنَة",
+"jubne",
+"cheese",
+"",
+"",
+[],
+""
+],
+[
+"خُبْز",
+"khubz",
+"bread",
+"",
+"",
+[],
+""
+],
+[
+"طَبَخ",
+"ṭabakh",
+"he cooked",
+"هِيَ طَبَخَتْ لَنَا",
+"She cooked for us",
+[],
+""
+],
+[
+"قَلَى",
+"qala",
+"he fried",
+"",
+"",
+[],
+""
+],
+[
+"غَلَى",
+"ghala",
+"it boiled",
+"",
+"",
+[
+"it got expensive"
+],
+""
+],
+[
+"قَطَّع",
+"qaṭṭaʿ",
+"he cut",
+"",
+"",
+[
+"he chopped"
+],
+""
+],
+[
+"سَخَّن",
+"sakhkhan",
+"he heated",
+"",
+"",
+[
+"he warmed up"
+],
+""
+],
+[
+"جَلَى",
+"jala",
+"he washed (dishes)",
+"",
+"",
+[],
+""
+]
+]
+},
+{
+"id": "fruits",
+"name": "Fruits",
+"ar": "الفَوَاكِه",
+"sub": "Sweet, sour and everything in the market",
+"cards": [
+[
+"فَاكِهَة",
+"fākihe",
+"fruit",
+"",
+"",
+[],
+""
+],
+[
+"تُفَّاح",
+"tuffāḥ",
+"apple",
+"",
+"",
+[],
+""
+],
+[
+"مَوْز",
+"mōz",
+"banana",
+"",
+"",
+[],
+""
+],
+[
+"بُرْتُقَال",
+"burtuqāl",
+"orange",
+"",
+"",
+[],
+""
+],
+[
+"لِيمُون",
+"līmūn",
+"lemon",
+"",
+"",
+[],
+""
+],
+[
+"يُوسُفِي",
+"yūsufī",
+"mandarin",
+"",
+"",
+[
+"tangerine"
+],
+""
+],
+[
+"عِنَب",
+"ʿinab",
+"grapes",
+"",
+"",
+[],
+""
+],
+[
+"تِين",
+"tīn",
+"figs",
+"",
+"",
+[],
+""
+],
+[
+"رُمَّان",
+"rummān",
+"pomegranate",
+"",
+"",
+[],
+""
+],
+[
+"بِطِّيخ",
+"biṭṭīkh",
+"watermelon",
+"",
+"",
+[],
+""
+],
+[
+"شَمَّام",
+"shammām",
+"melon",
+"",
+"",
+[
+"cantaloupe"
+],
+""
+],
+[
+"خَوْخ",
+"khōkh",
+"peach",
+"",
+"",
+[],
+""
+],
+[
+"مِشْمِش",
+"mishmish",
+"apricot",
+"",
+"",
+[],
+""
+],
+[
+"كَرَز",
+"karaz",
+"cherries",
+"",
+"",
+[],
+""
+],
+[
+"فَرَاوْلَة",
+"farāwle",
+"strawberry",
+"",
+"",
+[],
+""
+],
+[
+"بَرْقُوق",
+"barqūq",
+"plum",
+"",
+"",
+[],
+""
+],
+[
+"إِنْجَاص",
+"injāṣ",
+"pear",
+"",
+"",
+[],
+"Formal Arabic says كُمَّثْرَى."
+],
+[
+"تُوت",
+"tūt",
+"mulberry",
+"",
+"",
+[
+"berries"
+],
+""
+],
+[
+"زَيْتُون",
+"zaytūn",
+"olives",
+"نَأْكُلُ الزَّيْتُونَ",
+"We eat olives",
+[],
+""
+],
+[
+"تَمْر",
+"tamr",
+"dates",
+"",
+"",
+[],
+""
+],
+[
+"أَنَنَاس",
+"ananās",
+"pineapple",
+"",
+"",
+[],
+""
+],
+[
+"مَانْغَا",
+"mānghā",
+"mango",
+"",
+"",
+[],
+""
+],
+[
+"جَوَافَة",
+"jawāfe",
+"guava",
+"",
+"",
+[],
+""
+],
+[
+"أَفُوكَادُو",
+"afūkādū",
+"avocado",
+"",
+"",
+[],
+""
+],
+[
+"جُوز هِنْد",
+"jōz hind",
+"coconut",
+"",
+"",
+[],
+"Literally \"walnut of India\"."
+],
+[
+"قِشْر",
+"qishr",
+"peel",
+"",
+"",
+[
+"shell",
+"bark"
+],
+""
+],
+[
+"بَذْرَة",
+"badhra",
+"seed",
+"",
+"",
+[],
+""
+],
+[
+"طَازَج",
+"ṭāzaj",
+"fresh",
+"",
+"",
+[],
+""
+],
+[
+"حُلْو",
+"ḥulw",
+"sweet",
+"",
+"",
+[
+"nice",
+"pretty",
+"good-looking"
+],
+""
+],
+[
+"حَامِض",
+"ḥāmiḍ",
+"sour",
+"",
+"",
+[],
+""
+],
+[
+"نَاضِج",
+"nāḍij",
+"ripe",
+"",
+"",
+[],
+""
+]
+]
+},
+{
+"id": "talk",
+"name": "Daily conversations",
+"ar": "المُحَادَثَات اليَوْمِيَّة",
+"sub": "Greetings, thanks and the phrases people really say",
+"cards": [
+[
+"مَرْحَبًا",
+"marḥaba",
+"hello",
+"مَرْحَبًا، كَيْفَ حَالُكَ؟",
+"Hello, how are you?",
+[
+"hi",
+"welcome"
+],
+""
+],
+[
+"أَهْلَيْن",
+"ahlayn",
+"hello",
+"",
+"",
+[
+"hi",
+"welcome"
+],
+"Reply with أَهْلَيْن or أَهْلَيْن فِيك."
+],
+[
+"أَهْلًا وَسَهْلًا",
+"ahlan wa sahlan",
+"welcome",
+"",
+"",
+[],
+"Said to a guest at the door."
+],
+[
+"صَبَاحُ الخَيْرِ",
+"ṣabāḥ al-khayr",
+"good morning",
+"",
+"",
+[],
+"The reply is صَبَاحُ النُّورِ (morning of light)."
+],
+[
+"مَسَاءُ الخَيْرِ",
+"masāʾ al-khayr",
+"good evening",
+"",
+"",
+[],
+""
+],
+[
+"كِيفَك؟",
+"kīfak?",
+"how are you? (to a man)",
+"كِيفَك؟ شُو الأَخْبَار؟",
+"How are you? What's the news?",
+[
+"how is it going?"
+],
+""
+],
+[
+"كِيفِك؟",
+"kīfik?",
+"how are you? (to a woman)",
+"",
+"",
+[],
+""
+],
+[
+"شُو أَخْبَارَك؟",
+"shū akhbārak?",
+"what's up?",
+"",
+"",
+[
+"what's new?"
+],
+""
+],
+[
+"الحَمْدُ لِلَّه",
+"el-ḥamdulillāh",
+"thank God",
+"",
+"",
+[
+"I'm fine"
+],
+"The usual answer to \"how are you?\"."
+],
+[
+"شُكْرًا",
+"shukran",
+"thank you",
+"شُكْرًا جَزِيلًا",
+"Thank you very much",
+[],
+""
+],
+[
+"عَفْوًا",
+"ʿafwan",
+"you're welcome",
+"",
+"",
+[
+"excuse me",
+"pardon?",
+"sorry (to get attention)"
+],
+"Same word, different situations: it answers \"thank you\" and it also opens a polite question."
+],
+[
+"مِنْ فَضْلِك",
+"min faḍlak",
+"please",
+"قَهْوَة، مِنْ فَضْلِك",
+"Coffee, please",
+[
+"if you would"
+],
+"Use مِنْ فَضْلِك for a man and a woman in daily speech."
+],
+[
+"تَفَضَّل",
+"tfaḍḍal",
+"go ahead",
+"",
+"",
+[
+"here you are",
+"please come in",
+"please eat"
+],
+"Said when offering food, a seat or the way in."
+],
+[
+"نَعَمْ",
+"naʿam",
+"yes",
+"",
+"",
+[],
+""
+],
+[
+"إِيه",
+"ēh",
+"yes",
+"",
+"",
+[
+"yeah"
+],
+""
+],
+[
+"لَا",
+"lā",
+"no",
+"",
+"",
+[
+"don't (before a verb)"
+],
+"لَا تَذْهَبْ = don't go."
+],
+[
+"لَأ",
+"laʾ",
+"no",
+"",
+"",
+[],
+""
+],
+[
+"سَامِحْنِي",
+"sāmiḥnī",
+"forgive me",
+"",
+"",
+[
+"sorry"
+],
+""
+],
+[
+"آسِف",
+"āsif",
+"sorry",
+"",
+"",
+[],
+"Women say آسْفَة."
+],
+[
+"مَعْلِش",
+"maʿlēsh",
+"never mind",
+"",
+"",
+[
+"it's okay",
+"sorry about that"
+],
+""
+],
+[
+"مَا فِي مُشْكِلَة",
+"mā fī mushkile",
+"no problem",
+"",
+"",
+[
+"it's fine",
+"never mind"
+],
+""
+],
+[
+"إِنْ شَاءَ الله",
+"in shāʾ allāh",
+"God willing",
+"",
+"",
+[
+"hopefully",
+"maybe"
+],
+"Also used for \"I will, if things allow\"."
+],
+[
+"مَا شَاءَ الله",
+"mā shāʾ allāh",
+"how wonderful",
+"",
+"",
+[
+"God has willed it"
+],
+"Said to praise something nice, and to protect it from envy."
+],
+[
+"صَحْتَيْن",
+"ṣaḥtēn",
+"enjoy your meal",
+"",
+"",
+[
+"bon appétit"
+],
+"Literally \"two healths\"."
+],
+[
+"يِسْلَمُو إِيدَيْك",
+"yislamu īdēk",
+"bless your hands",
+"",
+"",
+[
+"thanks for your effort"
+],
+"Said to someone who cooked, built or fixed something."
+],
+[
+"يِعْطِيك العَافْيَة",
+"yiʿṭīk el-ʿāfye",
+"well done",
+"",
+"",
+[
+"thanks for your effort"
+],
+"Literally \"may He give you strength\". Said to colleagues all day."
+],
+[
+"مَعَ السَّلَامَة",
+"maʿa s-salāme",
+"goodbye",
+"",
+"",
+[
+"go safely"
+],
+"Literally \"with safety\"."
+],
+[
+"الله يْسَلِّمَك",
+"allāh yisallimak",
+"God keep you",
+"",
+"",
+[
+"thank you",
+"goodbye"
+],
+"A warm reply to many things."
+],
+[
+"يَلَّا",
+"yalla",
+"come on",
+"يَلَّا نِرُوح",
+"Let's go",
+[
+"let's go",
+"hurry up",
+"okay / bye (ending a call)"
+],
+"One of the most used words in the Levant."
+],
+[
+"شُو اسْمَك؟",
+"shū ismak?",
+"what's your name?",
+"",
+"",
+[],
+""
+],
+[
+"اسْمِي عَلِي",
+"ismī ʿalī",
+"my name is Ali",
+"",
+"",
+[],
+""
+],
+[
+"مِنْ وَيْن إِنْتَ؟",
+"min wēn inta?",
+"where are you from?",
+"",
+"",
+[],
+""
+],
+[
+"أَنَا مِنْ سُورِيَا",
+"ana min sūriyā",
+"I'm from Syria",
+"",
+"",
+[],
+""
+],
+[
+"مَا فَهِمْت",
+"mā fhimt",
+"I didn't understand",
+"",
+"",
+[],
+""
+],
+[
+"عِيد مَرَّة",
+"ʿīd marra",
+"say it again",
+"",
+"",
+[],
+"Literally \"repeat once\"."
+],
+[
+"شْوَيّ شْوَيّ",
+"shwayy shwayy",
+"slowly",
+"",
+"",
+[
+"little by little"
+],
+""
+],
+[
+"لَحْظَة",
+"laḥẓa",
+"one moment",
+"",
+"",
+[
+"a second"
+],
+""
+],
+[
+"مَبْسُوط",
+"mabsūṭ",
+"happy",
+"",
+"",
+[
+"pleased"
+],
+""
+],
+[
+"تَعْبَان",
+"taʿbān",
+"tired",
+"",
+"",
+[
+"sick (in some places)"
+],
+""
+],
+[
+"جُوعَان",
+"jūʿān",
+"hungry",
+"",
+"",
+[],
+""
+],
+[
+"عَطْشَان",
+"ʿaṭshān",
+"thirsty",
+"",
+"",
+[],
+""
+]
+]
+},
+{
+"id": "work",
+"name": "At work",
+"ar": "فِي العَمَل",
+"sub": "Loans, projects, families and meetings",
+"cards": [
+[
+"مَشْرُوع",
+"mashrūʿ",
+"project",
+"هٰذَا مَشْرُوعٌ جَمِيلٌ",
+"This is a beautiful project",
+[
+"plan",
+"venture",
+"scheme"
+],
+""
+],
+[
+"قَرْض",
+"qarḍ",
+"loan",
+"",
+"",
+[
+"advance"
+],
+""
+],
+[
+"قَرْض حَسَن",
+"qarḍ ḥasan",
+"interest-free loan",
+"",
+"",
+[
+"kind loan"
+],
+"حَسَن means \"good\" here: a loan given in goodwill, with no interest."
+],
+[
+"عَائِلَة",
+"ʿāʾila",
+"family",
+"",
+"",
+[
+"family name (in Syria and Lebanon)"
+],
+""
+],
+[
+"أُسْرَة",
+"usra",
+"household",
+"",
+"",
+[
+"family"
+],
+"More formal than عَائِلَة, common in reports."
+],
+[
+"مُسْتَفِيد",
+"mustafīd",
+"beneficiary",
+"",
+"",
+[
+"someone who benefits"
+],
+""
+],
+[
+"مُرْشِد",
+"murshid",
+"mentor",
+"المُرْشِدُ يَزُورُ العَائِلَةَ",
+"The mentor visits the family",
+[
+"guide",
+"counselor"
+],
+""
+],
+[
+"دَعْم",
+"daʿm",
+"support",
+"",
+"",
+[
+"subsidy",
+"backing",
+"funding"
+],
+""
+],
+[
+"رَأْس المَال",
+"raʾs al-māl",
+"capital",
+"",
+"",
+[
+"starting money"
+],
+"Literally \"head of the money\"."
+],
+[
+"رِبْح",
+"ribḥ",
+"profit",
+"",
+"",
+[
+"gain",
+"earnings"
+],
+""
+],
+[
+"خَسَارَة",
+"khasāra",
+"loss",
+"",
+"",
+[
+"damage",
+"\"what a pity!\""
+],
+""
+],
+[
+"مَصْرُوف",
+"maṣrūf",
+"expense",
+"",
+"",
+[
+"spending",
+"pocket money"
+],
+""
+],
+[
+"دُفْعَة",
+"dufʿa",
+"installment",
+"",
+"",
+[
+"payment",
+"batch",
+"a push",
+"a graduating class"
+],
+""
+],
+[
+"قِسْط",
+"qisṭ",
+"installment",
+"",
+"",
+[
+"a share",
+"fair part"
+],
+""
+],
+[
+"تَسْدِيد",
+"tasdīd",
+"repayment",
+"",
+"",
+[
+"settling a bill",
+"aiming (a shot)"
+],
+""
+],
+[
+"دَيْن",
+"dayn",
+"debt",
+"",
+"",
+[
+"something owed"
+],
+""
+],
+[
+"ضَامِن",
+"ḍāmin",
+"guarantor",
+"",
+"",
+[
+"guarantee"
+],
+""
+],
+[
+"سَلَفَة",
+"salafe",
+"advance",
+"",
+"",
+[
+"a small loan"
+],
+""
+],
+[
+"دِرَاسَة جَدْوَى",
+"dirāsat jadwā",
+"feasibility study",
+"",
+"",
+[
+"viability study"
+],
+""
+],
+[
+"شَرِيك",
+"sharīk",
+"partner",
+"",
+"",
+[
+"associate",
+"sharer"
+],
+""
+],
+[
+"مُتَابَعَة",
+"mutābaʿa",
+"follow-up",
+"",
+"",
+[
+"monitoring",
+"tracking"
+],
+""
+],
+[
+"زِيَارَة مَيْدَانِيَّة",
+"ziyāra maydāniyya",
+"field visit",
+"",
+"",
+[
+"site visit"
+],
+""
+],
+[
+"اِجْتِمَاع",
+"ijtimāʿ",
+"meeting",
+"الاِجْتِمَاعُ غَدًا",
+"The meeting is tomorrow",
+[
+"gathering"
+],
+""
+],
+[
+"تَدْرِيب",
+"tadrīb",
+"training",
+"",
+"",
+[
+"practice",
+"drill"
+],
+""
+],
+[
+"مَنْطِقَة",
+"minṭaqa",
+"region",
+"",
+"",
+[
+"area",
+"zone"
+],
+""
+],
+[
+"مُدِير",
+"mudīr",
+"manager",
+"",
+"",
+[
+"boss",
+"director",
+"principal (of a school)"
+],
+"In daily speech people also say رَئِيس (head, chief), الأُسْتَاذ (respectful) or the casual \"بُوس\"."
+],
+[
+"مُوَظَّف",
+"muwaẓẓaf",
+"employee",
+"",
+"",
+[
+"official",
+"clerk"
+],
+""
+],
+[
+"رَاتِب",
+"rātib",
+"salary",
+"",
+"",
+[],
+""
+],
+[
+"دَوَام",
+"dawām",
+"work hours",
+"",
+"",
+[
+"shift",
+"permanence"
+],
+""
+],
+[
+"إِجَازَة",
+"ijāze",
+"leave",
+"",
+"",
+[
+"holiday",
+"permission",
+"license"
+],
+""
+],
+[
+"مَكْتَب",
+"maktab",
+"office",
+"",
+"",
+[
+"desk"
+],
+""
+],
+[
+"عَقْد",
+"ʿaqd",
+"contract",
+"",
+"",
+[
+"a necklace",
+"a decade"
+],
+""
+],
+[
+"تَقْرِير",
+"taqrīr",
+"report",
+"",
+"",
+[],
+""
+],
+[
+"خُطَّة",
+"khuṭṭa",
+"plan",
+"",
+"",
+[],
+""
+],
+[
+"هَدَف",
+"hadaf",
+"goal",
+"",
+"",
+[
+"target"
+],
+""
+],
+[
+"مَيْزَانِيَّة",
+"mīzāniyye",
+"budget",
+"",
+"",
+[],
+""
+],
+[
+"فَاتُورَة",
+"fātūra",
+"invoice",
+"",
+"",
+[
+"bill"
+],
+""
+],
+[
+"مَوْعِد",
+"mawʿid",
+"appointment",
+"",
+"",
+[
+"date",
+"deadline"
+],
+""
+],
+[
+"فَرِيق",
+"farīq",
+"team",
+"",
+"",
+[
+"a football team"
+],
+""
+],
+[
+"مُهِمَّة",
+"muhimma",
+"task",
+"",
+"",
+[
+"mission"
+],
+""
+],
+[
+"مَسْؤُولِيَّة",
+"masʾūliyye",
+"responsibility",
+"",
+"",
+[],
+""
+]
+]
+},
+{
+"id": "friends",
+"name": "Friendship",
+"ar": "الصَّدَاقَة",
+"sub": "Visits, jokes and the people close to us",
+"cards": [
+[
+"صَدِيق",
+"ṣadīq",
+"friend",
+"هُوَ صَدِيقِي",
+"He is my friend",
+[
+"companion"
+],
+"Women say صَدِيقَة."
+],
+[
+"صَاحِب",
+"ṣāḥib",
+"friend",
+"",
+"",
+[
+"owner",
+"companion"
+],
+"In Shami, صَاحْبِي is a very common way to say \"my friend\"."
+],
+[
+"رَفِيق",
+"rafīq",
+"companion",
+"",
+"",
+[
+"comrade",
+"mate"
+],
+""
+],
+[
+"جَار",
+"jār",
+"neighbor",
+"",
+"",
+[],
+""
+],
+[
+"زَمِيل",
+"zamīl",
+"colleague",
+"",
+"",
+[
+"classmate"
+],
+""
+],
+[
+"ضَيْف",
+"ḍayf",
+"guest",
+"",
+"",
+[],
+""
+],
+[
+"زِيَارَة",
+"ziyāra",
+"visit",
+"",
+"",
+[],
+""
+],
+[
+"دَعْوَة",
+"daʿwa",
+"invitation",
+"",
+"",
+[
+"a prayer"
+],
+""
+],
+[
+"عَزِيمَة",
+"ʿazīme",
+"invitation",
+"",
+"",
+[
+"a feast"
+],
+"In Syria, an invitation to a meal at home."
+],
+[
+"سَهْرَة",
+"sahre",
+"evening together",
+"",
+"",
+[
+"a night out"
+],
+""
+],
+[
+"ضِحْك",
+"ḍiḥk",
+"laughing",
+"",
+"",
+[],
+""
+],
+[
+"نُكْتَة",
+"nukta",
+"joke",
+"",
+"",
+[
+"a dot",
+"a point"
+],
+""
+],
+[
+"مِزَاح",
+"mizāḥ",
+"joking",
+"",
+"",
+[
+"banter"
+],
+""
+],
+[
+"ثِقَة",
+"thiqa",
+"trust",
+"",
+"",
+[
+"confidence"
+],
+""
+],
+[
+"وَفَاء",
+"wafāʾ",
+"loyalty",
+"",
+"",
+[
+"faithfulness"
+],
+""
+],
+[
+"صِدْق",
+"ṣidq",
+"honesty",
+"",
+"",
+[
+"truth"
+],
+""
+],
+[
+"وَاجِب",
+"wājib",
+"duty",
+"",
+"",
+[
+"a visit of courtesy",
+"homework"
+],
+"In Syria, doing \"الواجب\" means visiting for a wedding, a birth or condolences."
+],
+[
+"هَدِيَّة",
+"hadiyye",
+"gift",
+"",
+"",
+[],
+""
+],
+[
+"مُفَاجَأَة",
+"mufājaʾa",
+"surprise",
+"",
+"",
+[],
+""
+],
+[
+"وَحَشْتَنِي",
+"waḥashtanī",
+"I missed you",
+"",
+"",
+[],
+"Shami. Formal Arabic says اِشْتَقْتُ إِلَيْكَ."
+],
+[
+"اِشْتَقْتُ لَك",
+"ishtaqtu lak",
+"I missed you",
+"",
+"",
+[],
+""
+],
+[
+"خِلَاف",
+"khilāf",
+"disagreement",
+"",
+"",
+[
+"quarrel"
+],
+""
+],
+[
+"صُلْح",
+"ṣulḥ",
+"making peace",
+"",
+"",
+[
+"reconciliation"
+],
+""
+],
+[
+"سَامَح",
+"sāmaḥ",
+"he forgave",
+"",
+"",
+[],
+""
+],
+[
+"اِعْتَذَر",
+"iʿtadhar",
+"he apologized",
+"",
+"",
+[
+"he made an excuse"
+],
+""
+],
+[
+"سِرّ",
+"sirr",
+"secret",
+"",
+"",
+[],
+""
+],
+[
+"ذِكْرَى",
+"dhikrā",
+"memory",
+"",
+"",
+[
+"souvenir",
+"anniversary"
+],
+""
+],
+[
+"مَحَبَّة",
+"maḥabba",
+"affection",
+"",
+"",
+[
+"love"
+],
+""
+],
+[
+"عَيْب",
+"ʿayb",
+"shame",
+"",
+"",
+[
+"a flaw",
+"\"that's not done!\""
+],
+"Also the word adults use to say \"that is not polite\"."
+],
+[
+"كَرَم",
+"karam",
+"generosity",
+"",
+"",
+[
+"hospitality"
+],
+""
+],
+[
+"طَيِّب",
+"ṭayyib",
+"kind",
+"",
+"",
+[
+"okay",
+"fine",
+"tasty"
+],
+""
+],
+[
+"يَا أَخِي",
+"yā akhī",
+"my brother",
+"",
+"",
+[
+"\"come on, man\""
+],
+"Used between friends, even when they are not related."
+],
+[
+"حَبِيبِي",
+"ḥabībī",
+"my dear",
+"",
+"",
+[
+"my love"
+],
+"Said warmly to friends, children and family."
+]
+]
+},
+{
+"id": "drinks",
+"name": "Drinks",
+"ar": "المَشْرُوبَات",
+"sub": "From water to Syrian mate",
+"cards": [
+[
+"مَشْرُوب",
+"mashrūb",
+"drink",
+"",
+"",
+[
+"beverage"
+],
+""
+],
+[
+"مَاء",
+"māʾ",
+"water",
+"أُرِيدُ مَاءً",
+"I want water",
+[],
+""
+],
+[
+"شَاي",
+"shāy",
+"tea",
+"",
+"",
+[],
+""
+],
+[
+"قَهْوَة",
+"qahwa",
+"coffee",
+"أُحِبُّ القَهْوَةَ",
+"I love coffee",
+[],
+""
+],
+[
+"قَهْوَة سَادَة",
+"qahwa sāde",
+"plain coffee",
+"",
+"",
+[
+"coffee without sugar"
+],
+""
+],
+[
+"نِسْكَافِيه",
+"niskafē",
+"instant coffee",
+"",
+"",
+[],
+"The brand name became the word for any instant coffee."
+],
+[
+"حَلِيب",
+"ḥalīb",
+"milk",
+"",
+"",
+[],
+""
+],
+[
+"عَصِير",
+"ʿaṣīr",
+"juice",
+"",
+"",
+[],
+""
+],
+[
+"عَصِير بُرْتُقَال",
+"ʿaṣīr burtuqāl",
+"orange juice",
+"",
+"",
+[],
+""
+],
+[
+"لِيمُونَاضَة",
+"līmūnāḍa",
+"lemonade",
+"",
+"",
+[],
+""
+],
+[
+"مَتَّة",
+"matta",
+"mate",
+"",
+"",
+[],
+"Yerba mate is hugely popular in Syria, drunk from a gourd."
+],
+[
+"زُهُورَات",
+"zhūrāt",
+"herbal tea",
+"",
+"",
+[
+"flowers"
+],
+""
+],
+[
+"نَعْنَاع",
+"naʿnāʿ",
+"mint",
+"",
+"",
+[],
+""
+],
+[
+"يَنْسُون",
+"yansūn",
+"anise",
+"",
+"",
+[],
+"A warm drink for the stomach."
+],
+[
+"زَنْجَبِيل",
+"zanjabīl",
+"ginger",
+"",
+"",
+[],
+""
+],
+[
+"قِرْفَة",
+"qirfe",
+"cinnamon",
+"",
+"",
+[],
+""
+],
+[
+"عَرَق سُوس",
+"ʿirq sūs",
+"licorice drink",
+"",
+"",
+[],
+"A cold drink, very popular in Ramadan."
+],
+[
+"تَمْر هِنْدِي",
+"tamr hindī",
+"tamarind drink",
+"",
+"",
+[],
+""
+],
+[
+"عَيْرَان",
+"ʿayrān",
+"salted yogurt drink",
+"",
+"",
+[],
+""
+],
+[
+"ثَلْج",
+"thalj",
+"ice",
+"",
+"",
+[
+"snow"
+],
+""
+],
+[
+"سَاخِن",
+"sākhin",
+"hot",
+"",
+"",
+[],
+""
+],
+[
+"بَارِد",
+"bārid",
+"cold",
+"",
+"",
+[],
+""
+],
+[
+"بِدُون سُكَّر",
+"bidūn sukkar",
+"without sugar",
+"",
+"",
+[],
+""
+],
+[
+"سُكَّر زِيَادَة",
+"sukkar ziyāde",
+"extra sugar",
+"",
+"",
+[],
+""
+],
+[
+"كُوب",
+"kūb",
+"cup",
+"",
+"",
+[
+"glass",
+"mug"
+],
+""
+]
+]
+},
+{
+"id": "family",
+"name": "Family",
+"ar": "العَائِلَة",
+"sub": "Parents, cousins and who is who",
+"cards": [
+[
+"أَب",
+"ab",
+"father",
+"",
+"",
+[
+"dad (casual: بَابَا)"
+],
+""
+],
+[
+"أُمّ",
+"umm",
+"mother",
+"",
+"",
+[
+"mum (casual: مَامَا)"
+],
+""
+],
+[
+"أَخ",
+"akh",
+"brother",
+"أَخِي أَكْبَر مِنِّي",
+"My brother is older than me",
+[],
+""
+],
+[
+"أُخْت",
+"ukht",
+"sister",
+"",
+"",
+[],
+""
+],
+[
+"اِبْن",
+"ibn",
+"son",
+"",
+"",
+[],
+""
+],
+[
+"بِنْت",
+"bint",
+"daughter",
+"بِنْتِي بِالمَدْرَسَة",
+"My daughter is at school",
+[
+"girl"
+],
+""
+],
+[
+"وَلَد",
+"walad",
+"boy",
+"",
+"",
+[
+"child",
+"son"
+],
+""
+],
+[
+"طِفْل",
+"ṭifl",
+"child",
+"",
+"",
+[
+"infant"
+],
+""
+],
+[
+"جِدّو",
+"jiddo",
+"grandpa",
+"",
+"",
+[
+"grandfather"
+],
+"Formal: جَدّ."
+],
+[
+"تَيْتَا",
+"tēta",
+"grandma",
+"",
+"",
+[
+"grandmother"
+],
+"Also سِتِّي in some areas. Formal: جَدَّة."
+],
+[
+"عَمّ",
+"ʿamm",
+"uncle (father's brother)",
+"",
+"",
+[],
+""
+],
+[
+"عَمَّة",
+"ʿamme",
+"aunt (father's sister)",
+"",
+"",
+[],
+""
+],
+[
+"خَال",
+"khāl",
+"uncle (mother's brother)",
+"",
+"",
+[],
+""
+],
+[
+"خَالَة",
+"khāle",
+"aunt (mother's sister)",
+"",
+"",
+[],
+""
+],
+[
+"اِبْن عَمّ",
+"ibn ʿamm",
+"cousin",
+"",
+"",
+[
+"son of my uncle"
+],
+"Literally \"son of an uncle\". For a girl: بِنْت عَمّ."
+],
+[
+"زَوْج",
+"zawj",
+"husband",
+"",
+"",
+[
+"a pair"
+],
+""
+],
+[
+"زَوْجَة",
+"zawje",
+"wife",
+"",
+"",
+[],
+""
+],
+[
+"رَجُل",
+"rajul",
+"man",
+"",
+"",
+[],
+""
+],
+[
+"مَرَا",
+"mara",
+"woman",
+"",
+"",
+[
+"wife"
+],
+"Formal Arabic says اِمْرَأَة."
+],
+[
+"شَاب",
+"shābb",
+"young man",
+"",
+"",
+[
+"youth"
+],
+""
+],
+[
+"حَمَاة",
+"ḥamāh",
+"mother-in-law",
+"",
+"",
+[],
+""
+],
+[
+"تَوْأَم",
+"tawʾam",
+"twin",
+"",
+"",
+[],
+""
+],
+[
+"أَهْل",
+"ahl",
+"family",
+"أَهْلِي بِسُورِيَا",
+"My family is in Syria",
+[
+"parents",
+"relatives",
+"people of a place"
+],
+""
+],
+[
+"قَرَابَة",
+"qarāba",
+"relatives",
+"",
+"",
+[
+"kinship"
+],
+""
+],
+[
+"مَوْلُود",
+"mawlūd",
+"newborn",
+"مَوْلُود جَدِيد",
+"A new baby",
+[
+"born"
+],
+""
+],
+[
+"عُمْر",
+"ʿumr",
+"age",
+"",
+"",
+[
+"life"
+],
+"كَم عُمْرَك؟ means \"how old are you?\"."
+]
+]
+},
+{
+"id": "numbers",
+"name": "Numbers and time",
+"ar": "الأَرْقَام وَالوَقْت",
+"sub": "Count, tell the time and name the day",
+"cards": [
+[
+"وَاحِد",
+"wāḥid",
+"one",
+"",
+"",
+[
+"someone",
+"alone"
+],
+""
+],
+[
+"اِتْنَيْن",
+"itnēn",
+"two",
+"",
+"",
+[],
+""
+],
+[
+"تَلَاتَة",
+"talāte",
+"three",
+"",
+"",
+[],
+""
+],
+[
+"أَرْبَعَة",
+"arbaʿa",
+"four",
+"",
+"",
+[],
+""
+],
+[
+"خَمْسَة",
+"khamse",
+"five",
+"",
+"",
+[],
+""
+],
+[
+"سِتَّة",
+"sitte",
+"six",
+"",
+"",
+[],
+""
+],
+[
+"سَبْعَة",
+"sabʿa",
+"seven",
+"",
+"",
+[],
+""
+],
+[
+"تَمَانْيَة",
+"tamānye",
+"eight",
+"",
+"",
+[],
+""
+],
+[
+"تِسْعَة",
+"tisʿa",
+"nine",
+"",
+"",
+[],
+""
+],
+[
+"عَشَرَة",
+"ʿashara",
+"ten",
+"",
+"",
+[],
+""
+],
+[
+"عِشْرِين",
+"ʿishrīn",
+"twenty",
+"",
+"",
+[],
+""
+],
+[
+"مِيَّة",
+"miyye",
+"one hundred",
+"",
+"",
+[],
+""
+],
+[
+"أَلْف",
+"alf",
+"one thousand",
+"",
+"",
+[],
+""
+],
+[
+"نُصّ",
+"nuṣṣ",
+"half",
+"",
+"",
+[
+"middle"
+],
+""
+],
+[
+"سَاعَة",
+"sāʿa",
+"hour",
+"",
+"",
+[
+"watch",
+"clock"
+],
+""
+],
+[
+"دَقِيقَة",
+"daqīqa",
+"minute",
+"",
+"",
+[],
+""
+],
+[
+"أُسْبُوع",
+"usbūʿ",
+"week",
+"",
+"",
+[],
+""
+],
+[
+"شَهْر",
+"shahr",
+"month",
+"",
+"",
+[],
+""
+],
+[
+"سَنَة",
+"sane",
+"year",
+"",
+"",
+[],
+""
+],
+[
+"صَبَاح",
+"ṣabāḥ",
+"morning",
+"",
+"",
+[],
+""
+],
+[
+"ظُهْر",
+"ẓuhr",
+"noon",
+"",
+"",
+[],
+""
+],
+[
+"مَسَاء",
+"masāʾ",
+"evening",
+"",
+"",
+[],
+""
+],
+[
+"لَيْل",
+"layl",
+"night",
+"",
+"",
+[],
+""
+],
+[
+"السَّبْت",
+"es-sabt",
+"Saturday",
+"",
+"",
+[],
+""
+],
+[
+"الأَحَد",
+"el-aḥad",
+"Sunday",
+"",
+"",
+[],
+""
+],
+[
+"الإِثْنَيْن",
+"el-ithnēn",
+"Monday",
+"",
+"",
+[],
+""
+],
+[
+"التَّلَاتَا",
+"et-talāta",
+"Tuesday",
+"",
+"",
+[],
+""
+],
+[
+"الأَرْبِعَا",
+"el-arbiʿā",
+"Wednesday",
+"",
+"",
+[],
+""
+],
+[
+"الخَمِيس",
+"el-khamīs",
+"Thursday",
+"",
+"",
+[],
+""
+],
+[
+"الجُمْعَة",
+"el-jumʿa",
+"Friday",
+"",
+"",
+[],
+"The weekly day of rest in Syria."
+]
+]
+},
+{
+"id": "city",
+"name": "City and places",
+"ar": "فِي المَدِينَة",
+"sub": "Streets, shops and getting around",
+"cards": [
+[
+"شَارِع",
+"shāriʿ",
+"street",
+"",
+"",
+[],
+""
+],
+[
+"طَرِيق",
+"ṭarīq",
+"road",
+"",
+"",
+[
+"way"
+],
+""
+],
+[
+"سُوق",
+"sūq",
+"market",
+"",
+"",
+[],
+""
+],
+[
+"مَدِينَة",
+"madīne",
+"city",
+"",
+"",
+[],
+""
+],
+[
+"قَرْيَة",
+"qarye",
+"village",
+"",
+"",
+[],
+""
+],
+[
+"حَارَة",
+"ḥāra",
+"neighborhood",
+"",
+"",
+[
+"alley"
+],
+""
+],
+[
+"سَاحَة",
+"sāḥa",
+"square",
+"",
+"",
+[
+"yard"
+],
+""
+],
+[
+"مَدْرَسَة",
+"madrase",
+"school",
+"",
+"",
+[],
+""
+],
+[
+"جَامِعَة",
+"jāmʿa",
+"university",
+"",
+"",
+[],
+""
+],
+[
+"مُسْتَشْفَى",
+"mustashfā",
+"hospital",
+"",
+"",
+[],
+""
+],
+[
+"صَيْدَلِيَّة",
+"ṣaydaliyye",
+"pharmacy",
+"",
+"",
+[],
+""
+],
+[
+"مَسْجِد",
+"masjid",
+"mosque",
+"",
+"",
+[],
+""
+],
+[
+"كَنِيسَة",
+"kanīse",
+"church",
+"",
+"",
+[],
+""
+],
+[
+"حَدِيقَة",
+"ḥadīqa",
+"park",
+"",
+"",
+[
+"garden"
+],
+""
+],
+[
+"مَطْعَم",
+"maṭʿam",
+"restaurant",
+"",
+"",
+[],
+""
+],
+[
+"بَنْك",
+"bank",
+"bank",
+"",
+"",
+[],
+""
+],
+[
+"مَحَطَّة",
+"maḥaṭṭa",
+"station",
+"",
+"",
+[
+"stop"
+],
+""
+],
+[
+"بَاص",
+"bāṣ",
+"bus",
+"",
+"",
+[],
+""
+],
+[
+"سَيَّارَة",
+"sayyāra",
+"car",
+"",
+"",
+[],
+""
+],
+[
+"سَرْفِيس",
+"sarfīs",
+"shared van",
+"",
+"",
+[
+"minibus"
+],
+"The shared taxi vans that run fixed routes in Syrian cities."
+],
+[
+"جِسْر",
+"jisr",
+"bridge",
+"",
+"",
+[],
+""
+],
+[
+"زَاوِيَة",
+"zāwiye",
+"corner",
+"",
+"",
+[
+"angle"
+],
+""
+],
+[
+"يَمِين",
+"yamīn",
+"right",
+"",
+"",
+[],
+""
+],
+[
+"شِمَال",
+"shimāl",
+"left",
+"",
+"",
+[
+"north"
+],
+"Everyday Shami uses شِمَال for left. Formal Arabic says يَسَار."
+],
+[
+"عَ طُول",
+"ʿa ṭūl",
+"straight ahead",
+"",
+"",
+[
+"right away"
+],
+""
+],
+[
+"وَيْن؟",
+"wēn?",
+"where?",
+"وَيْن البَنْك؟",
+"Where is the bank?",
+[],
+""
+]
+]
+},
+{
+"id": "market",
+"name": "Market and shopping",
+"ar": "فِي السُّوق",
+"sub": "Prices, bargaining and what to buy",
+"cards": [
+[
+"بِكَم؟",
+"bikam?",
+"how much?",
+"بِكَم هَاد؟",
+"How much is this?",
+[],
+"Also said بِقَدِّيش in many Shami areas."
+],
+[
+"سِعْر",
+"siʿr",
+"price",
+"",
+"",
+[
+"rate"
+],
+""
+],
+[
+"غَالِي",
+"ghālī",
+"expensive",
+"",
+"",
+[
+"dear"
+],
+""
+],
+[
+"رَخِيص",
+"rakhīṣ",
+"cheap",
+"",
+"",
+[],
+""
+],
+[
+"خَصْم",
+"khaṣm",
+"discount",
+"",
+"",
+[],
+""
+],
+[
+"فُلُوس",
+"flūs",
+"money",
+"",
+"",
+[],
+"Formal Arabic says نُقُود. In daily Syrian speech فُلُوس or مَصَارِي."
+],
+[
+"كِيلُو",
+"kīlō",
+"kilo",
+"",
+"",
+[],
+""
+],
+[
+"رُبْع",
+"rubʿ",
+"quarter",
+"",
+"",
+[],
+""
+],
+[
+"كِيس",
+"kīs",
+"bag",
+"",
+"",
+[],
+""
+],
+[
+"بَائِع",
+"bāyiʿ",
+"seller",
+"",
+"",
+[],
+""
+],
+[
+"زَبُون",
+"zabūn",
+"customer",
+"",
+"",
+[],
+""
+],
+[
+"حِسَاب",
+"ḥisāb",
+"bill",
+"",
+"",
+[
+"account",
+"arithmetic"
+],
+""
+],
+[
+"بَاقِي",
+"bāqī",
+"change",
+"",
+"",
+[
+"the rest",
+"remaining"
+],
+""
+],
+[
+"خُضَار",
+"khuḍār",
+"vegetables",
+"",
+"",
+[],
+""
+],
+[
+"لَحْمَة",
+"laḥme",
+"meat",
+"",
+"",
+[],
+""
+],
+[
+"دَجَاج",
+"dajāj",
+"chicken",
+"",
+"",
+[],
+""
+],
+[
+"سَمَك",
+"samak",
+"fish",
+"",
+"",
+[],
+""
+],
+[
+"عَرْض",
+"ʿarḍ",
+"offer",
+"",
+"",
+[
+"a show",
+"width"
+],
+""
+],
+[
+"تَوْصِيل",
+"tawṣīl",
+"delivery",
+"",
+"",
+[
+"connection"
+],
+""
+],
+[
+"دَفَع",
+"dafaʿ",
+"he paid",
+"",
+"",
+[
+"he pushed"
+],
+""
+],
+[
+"اِشْتَرَى",
+"ishtara",
+"he bought",
+"",
+"",
+[],
+""
+],
+[
+"بَاع",
+"bāʿ",
+"he sold",
+"",
+"",
+[],
+""
+],
+[
+"قَرِّب",
+"qarrib",
+"come closer",
+"",
+"",
+[],
+"Shopkeepers say this to invite you to look."
+]
+]
+},
+{
+"id": "home",
+"name": "Home",
+"ar": "فِي البَيْت",
+"sub": "Rooms, furniture and everyday things",
+"cards": [
+[
+"غُرْفَة",
+"ghurfe",
+"room",
+"",
+"",
+[],
+""
+],
+[
+"بَاب",
+"bāb",
+"door",
+"",
+"",
+[
+"gate",
+"chapter"
+],
+""
+],
+[
+"شُبَّاك",
+"shubbāk",
+"window",
+"",
+"",
+[],
+""
+],
+[
+"حَيْط",
+"ḥēṭ",
+"wall",
+"",
+"",
+[],
+""
+],
+[
+"أَرْض",
+"arḍ",
+"floor",
+"",
+"",
+[
+"ground",
+"land"
+],
+""
+],
+[
+"سَقْف",
+"saqf",
+"ceiling",
+"",
+"",
+[
+"roof"
+],
+""
+],
+[
+"كَنَبَة",
+"kanabe",
+"sofa",
+"",
+"",
+[],
+""
+],
+[
+"كُرْسِي",
+"kursī",
+"chair",
+"",
+"",
+[],
+""
+],
+[
+"طَاوْلَة",
+"ṭāwle",
+"table",
+"",
+"",
+[],
+""
+],
+[
+"سَرِير",
+"sarīr",
+"bed",
+"",
+"",
+[],
+""
+],
+[
+"خِزَانَة",
+"khizāne",
+"cupboard",
+"",
+"",
+[
+"wardrobe"
+],
+""
+],
+[
+"بِسَاط",
+"bisāṭ",
+"carpet",
+"",
+"",
+[],
+""
+],
+[
+"مِرْآة",
+"mrāye",
+"mirror",
+"",
+"",
+[],
+""
+],
+[
+"مِفْتَاح",
+"miftāḥ",
+"key",
+"",
+"",
+[],
+""
+],
+[
+"كَهْرَبَاء",
+"kahrabā",
+"electricity",
+"",
+"",
+[],
+""
+],
+[
+"ضَوْ",
+"ḍaww",
+"light",
+"",
+"",
+[],
+""
+],
+[
+"حَمَّام",
+"ḥammām",
+"bathroom",
+"",
+"",
+[
+"public bath"
+],
+""
+],
+[
+"بَلْكُون",
+"balkōn",
+"balcony",
+"",
+"",
+[],
+""
+],
+[
+"دَرَج",
+"daraj",
+"stairs",
+"",
+"",
+[],
+""
+],
+[
+"سَطْح",
+"saṭḥ",
+"roof",
+"",
+"",
+[
+"surface"
+],
+""
+],
+[
+"مِكْنَسَة",
+"miknase",
+"broom",
+"",
+"",
+[],
+""
+],
+[
+"غَسِيل",
+"ghasīl",
+"laundry",
+"",
+"",
+[
+"washing"
+],
+""
+],
+[
+"نَظِيف",
+"naẓīf",
+"clean",
+"",
+"",
+[],
+""
+],
+[
+"وَسِخ",
+"wasikh",
+"dirty",
+"",
+"",
+[],
+""
+]
+]
+},
+{
+"id": "feelings",
+"name": "Feelings and weather",
+"ar": "الإِحْسَاس وَالطَّقْس",
+"sub": "How we feel and what the sky is doing",
+"cards": [
+[
+"فَرْحَان",
+"farḥān",
+"happy",
+"",
+"",
+[
+"glad"
+],
+""
+],
+[
+"زَعْلَان",
+"zaʿlān",
+"upset",
+"",
+"",
+[
+"angry"
+],
+""
+],
+[
+"خَايِف",
+"khāyif",
+"afraid",
+"",
+"",
+[
+"scared"
+],
+""
+],
+[
+"مَشْغُول",
+"mashghūl",
+"busy",
+"",
+"",
+[
+"occupied"
+],
+""
+],
+[
+"مَرْتَاح",
+"murtāḥ",
+"comfortable",
+"",
+"",
+[
+"relaxed"
+],
+""
+],
+[
+"قَلْقَان",
+"qalqān",
+"worried",
+"",
+"",
+[],
+""
+],
+[
+"مَلَّان",
+"mallān",
+"bored",
+"",
+"",
+[],
+""
+],
+[
+"حَرّ",
+"ḥarr",
+"heat",
+"",
+"",
+[
+"hot weather"
+],
+""
+],
+[
+"بَرْد",
+"bard",
+"cold",
+"",
+"",
+[],
+""
+],
+[
+"مَطَر",
+"maṭar",
+"rain",
+"",
+"",
+[],
+""
+],
+[
+"تَلْج",
+"talj",
+"snow",
+"",
+"",
+[],
+""
+],
+[
+"رِيح",
+"rīḥ",
+"wind",
+"",
+"",
+[],
+""
+],
+[
+"غَيْم",
+"ghaym",
+"clouds",
+"",
+"",
+[],
+""
+],
+[
+"شَمْس",
+"shams",
+"sun",
+"",
+"",
+[],
+""
+],
+[
+"جَوّ",
+"jaww",
+"weather",
+"",
+"",
+[
+"atmosphere",
+"mood"
+],
+""
+],
+[
+"دَافِي",
+"dāfī",
+"warm",
+"",
+"",
+[],
+""
+],
+[
+"صَيْف",
+"ṣayf",
+"summer",
+"",
+"",
+[],
+""
+],
+[
+"شِتَاء",
+"shitā",
+"winter",
+"",
+"",
+[],
+""
+],
+[
+"رَبِيع",
+"rabīʿ",
+"spring",
+"",
+"",
+[],
+""
+],
+[
+"خَرِيف",
+"kharīf",
+"autumn",
+"",
+"",
+[],
+""
+]
+]
+},
+{
+"id": "body",
+"name": "Body and health",
+"ar": "الجِسْم وَالصِّحَّة",
+"sub": "From head to toe, and a visit to the doctor",
+"cards": [
+[
+"رَاس",
+"rās",
+"head",
+"",
+"",
+[
+"top",
+"chief"
+],
+""
+],
+[
+"وَجْه",
+"wajh",
+"face",
+"",
+"",
+[],
+""
+],
+[
+"عَيْن",
+"ʿayn",
+"eye",
+"",
+"",
+[
+"a spring of water",
+"spy"
+],
+""
+],
+[
+"وُذْن",
+"wudhn",
+"ear",
+"",
+"",
+[],
+""
+],
+[
+"أَنْف",
+"anf",
+"nose",
+"",
+"",
+[],
+""
+],
+[
+"تَم",
+"tamm",
+"mouth",
+"",
+"",
+[],
+"Formal Arabic says فَم."
+],
+[
+"سِنّ",
+"sinn",
+"tooth",
+"",
+"",
+[
+"age"
+],
+""
+],
+[
+"شَعْر",
+"shaʿr",
+"hair",
+"",
+"",
+[],
+""
+],
+[
+"إِيد",
+"īd",
+"hand",
+"",
+"",
+[],
+"Formal Arabic says يَد."
+],
+[
+"رِجْل",
+"rijl",
+"leg",
+"",
+"",
+[
+"foot"
+],
+""
+],
+[
+"ضَهْر",
+"ḍahr",
+"back",
+"",
+"",
+[],
+""
+],
+[
+"بَطْن",
+"baṭn",
+"stomach",
+"",
+"",
+[
+"belly"
+],
+""
+],
+[
+"قَلْب",
+"qalb",
+"heart",
+"",
+"",
+[],
+""
+],
+[
+"صِحَّة",
+"ṣiḥḥa",
+"health",
+"",
+"",
+[],
+"Also what you say to someone after a haircut or a shower: صِحَّة!"
+],
+[
+"دَوَا",
+"dawā",
+"medicine",
+"",
+"",
+[],
+""
+],
+[
+"طَبِيب",
+"ṭabīb",
+"doctor",
+"",
+"",
+[],
+"Also دُكْتُور in daily speech."
+],
+[
+"مَرِيض",
+"marīḍ",
+"sick",
+"",
+"",
+[
+"patient"
+],
+""
+],
+[
+"وَجَع",
+"wajaʿ",
+"pain",
+"",
+"",
+[
+"ache"
+],
+""
+],
+[
+"حَرَارَة",
+"ḥarāra",
+"fever",
+"",
+"",
+[
+"heat"
+],
+""
+],
+[
+"سُعَال",
+"suʿāl",
+"cough",
+"",
+"",
+[],
+""
+],
+[
+"سَلَامَتَك",
+"salāmtak",
+"get well soon",
+"",
+"",
+[],
+"Literally \"your safety\"."
+]
+]
+}
+];
+
+// sentence = [arabic with spaces between words, english]
+var SENT=[
+ ['أَنَا أُحِبُّ القَهْوَةَ','I love coffee.'],
+ ['هٰذَا المَشْرُوعُ كَبِيرٌ','This project is big.'],
+ ['العَائِلَةُ تَسْكُنُ فِي سَلَمِيَّةَ','The family lives in Salamiyah.'],
+ ['أُرِيدُ كُوبَ مَاءٍ','I want a glass of water.'],
+ ['المُرْشِدُ يَزُورُ العَائِلَةَ','The mentor visits the family.'],
+ ['نَحْنُ نَعْمَلُ مَعًا','We work together.'],
+ ['القَرْضُ يُسَاعِدُ العَائِلَةَ','The loan helps the family.'],
+ ['الاِجْتِمَاعُ غَدًا صَبَاحًا','The meeting is tomorrow morning.'],
+ ['هَلْ عِنْدَكَ وَقْتٌ اليَوْمَ؟','Do you have time today?'],
+ ['شُكْرًا عَلَى مُسَاعَدَتِكَ','Thank you for your help.'],
+ ['بَدِّي فِنْجَان قَهْوَة','I want a cup of coffee. (Shami)'],
+ ['الرِّبْحُ جَيِّدٌ هٰذَا الشَّهْرَ','The profit is good this month.'],
+ ['نَحْنُ نُدَرِّبُ المُرْشِدِينَ','We train the mentors.'],
+ ['الطَّقْسُ بَارِدٌ اليَوْمَ','The weather is cold today.'],
+ ['أُمِّي تَطْبُخُ الغَدَاءَ','My mother cooks lunch.'],
+ ['وَصَلْتُ مُتَأَخِّرًا إِلَى العَمَلِ','I arrived late to work.'],
+ ['ذَهَبْنَا إِلَى السُّوقِ','We went to the market.'],
+ ['نَكْتُبُ تَقْرِيرًا بَعْدَ الزِّيَارَةِ','We write a report after the visit.'],
+ ['هٰكَذَا يَكْبُرُ الخَيْرُ','That is how goodness grows.']
+];
+
+// word = 'arabic|main meaning|other meaning;other meaning|note'
+function W(s){var p=s.split('|');return [p[0],p[1],p[2]?p[2].split(';'):[],p[3]||''];}
+function L(en,ws){return {en:en,w:ws.map(W)};}
+var STORIES=[
+ {id:'bakery',t:'At the bakery',ar:'فِي الفُرْنِ',tag:'Daily',lines:[
+  L('I woke up early today.',['اِسْتَيْقَظْتُ|I woke up|I got up','بَاكِرًا|early|in the morning','اليَوْمَ|today|nowadays']),
+  L('I went to the bakery to buy bread.',['ذَهَبْتُ|I went|I left','إِلَى|to','الفُرْنِ|the bakery|the oven','لِأَشْتَرِيَ|to buy|so that I buy','خُبْزًا|bread|loaves']),
+  L('The line was long.',['كَانَ|was|it was','الطَّابُورُ|the line|the queue;a row','طَوِيلًا|long|tall']),
+  L('I waited half an hour.',['اِنْتَظَرْتُ|I waited|I expected','نِصْفَ|half','سَاعَةٍ|an hour|a watch;a clock']),
+  L('The bread was hot and tasty.',['الخُبْزُ|the bread','كَانَ|was','سَاخِنًا|hot|warm','وَطَيِّبًا|and tasty|and good;and pleasant']),
+  L('I went back home and we had breakfast together.',['رَجَعْتُ|I went back|I returned','إِلَى|to','البَيْتِ|the house|the home','وَأَفْطَرْنَا|and we had breakfast|and we broke the fast|Also used for ending the Ramadan fast at sunset.','مَعًا|together|at once'])
+ ]},
+ {id:'power',t:'The power cut',ar:'اِنْقِطَاعُ الكَهْرَبَاءِ',tag:'Daily',lines:[
+  L('The electricity cut off in the evening.',['اِنْقَطَعَتِ|was cut|stopped;broke off','الكَهْرَبَاءُ|the electricity|the power','مَسَاءً|in the evening|at night']),
+  L('We lit a candle in the room.',['أَشْعَلْنَا|we lit|we set on fire;we ignited','شَمْعَةً|a candle|wax','فِي|in|at','الغُرْفَةِ|the room']),
+  L('The children played in the dark.',['الأَوْلَادُ|the children|the boys;the sons','لَعِبُوا|played|they played','فِي|in','العَتْمَةِ|the dark|the darkness']),
+  L('After two hours the electricity came back.',['بَعْدَ|after','سَاعَتَيْنِ|two hours','عَادَتِ|came back|returned','الكَهْرَبَاءُ|the electricity']),
+  L('I charged the phone quickly.',['شَحَنْتُ|I charged|I loaded;I shipped','الهَاتِفَ|the phone|the telephone','بِسُرْعَةٍ|quickly|with speed']),
+  L('We went to sleep relaxed.',['نِمْنَا|we slept|we went to sleep','مُرْتَاحِينَ|relaxed|comfortable;at ease'])
+ ]},
+ {id:'microbus',t:'On the microbus',ar:'فِي السَّرْفِيس',tag:'Shami',lines:[
+  L('I got on the microbus.',['طِلِعْت|I got on|I went up;I left','عَ|on|to;at|Short for عَلَى in everyday speech.','السَّرْفِيس|the microbus|the shared minibus|A سَرْفِيس is a shared minibus that runs a fixed route.']),
+  L('I told the driver: stop at the roundabout.',['قِلْت|I said|I told','لَلسَّوَّاق|to the driver','وَقِّف|stop|park;make stop','عَ|at|on','الدَّوَّار|the roundabout|the circle']),
+  L('The fare was a bit expensive.',['الأُجْرَة|the fare|the fee;the wage','كَانِت|was','غَالْيَة|expensive|dear','شْوَيّ|a little|a bit;slowly']),
+  L('My neighbor sat next to me.',['جَارِي|my neighbor','قَعَد|sat|stayed;remained','جَنْبِي|next to me|beside me;by my side']),
+  L('We talked about the weather.',['حَكِينَا|we talked|we spoke;we told','عَن|about|from','الطَّقْس|the weather|the climate']),
+  L('I got off and said thanks.',['نِزِلْت|I got off|I went down','وْقِلْت|and I said','شُكْرًا|thanks|thank you'])
+ ]},
+ {id:'neighbor',t:'The neighbor\'s visit',ar:'زِيَارَةُ الجَارَةِ',tag:'Daily',lines:[
+  L('Our neighbor Umm Samir visited us.',['زَارَتْنَا|she visited us','جَارَتُنَا|our neighbor|our female neighbor','أُمُّ سَمِيرٍ|Umm Samir||"Umm" means "mother of".']),
+  L('She brought a plate of kibbeh with her.',['أَحْضَرَتْ|she brought|she fetched','مَعَهَا|with her','صَحْنَ|a plate|a dish;a bowl','كُبَّةٍ|kibbeh||A meat and bulgur dish loved across Syria.']),
+  L('I made Arabic coffee.',['صَنَعْتُ|I made|I produced','القَهْوَةَ|the coffee','العَرَبِيَّةَ|Arabic|Arab']),
+  L('We sat talking about the holiday.',['جَلَسْنَا|we sat','نَتَحَدَّثُ|talking|chatting;conversing','عَنِ|about|from','العِيدِ|the holiday|the feast;the festival']),
+  L('She stayed two hours.',['بَقِيَتْ|she stayed|she remained','سَاعَتَيْنِ|two hours']),
+  L('I said goodbye to her at the door.',['وَدَّعْتُهَا|I said goodbye to her|I saw her off','عِنْدَ|at|by;near','البَابِ|the door|the gate;a chapter'])
+ ]},
+ {id:'sick',t:'A sick child',ar:'اِبْنِي مَرِيضٌ',tag:'Daily',lines:[
+  L('My son is sick today.',['اِبْنِي|my son','مَرِيضٌ|sick|ill;a patient','اليَوْمَ|today']),
+  L('His temperature is high.',['دَرَجَةُ|the degree of|the level of;the grade|دَرَجَة also means "a step" or a school grade.','حَرَارَتِهِ|his heat|his temperature','مُرْتَفِعَةٌ|high|raised']),
+  L('We went to the doctor.',['ذَهَبْنَا|we went','إِلَى|to','الطَّبِيبِ|the doctor|the physician']),
+  L('He prescribed medicine for us.',['كَتَبَ|he wrote|he prescribed','لَنَا|for us','دَوَاءً|medicine|a remedy']),
+  L('We bought the medicine from the pharmacy.',['اِشْتَرَيْنَا|we bought','الدَّوَاءَ|the medicine','مِنَ|from','الصَّيْدَلِيَّةِ|the pharmacy']),
+  L('By evening he slept and felt better.',['فِي|in|at','المَسَاءِ|the evening|the night','نَامَ|he slept','وَصَارَ|and became|and started;and happened','أَحْسَنَ|better|best;finer'])
+ ]},
+ {id:'friday',t:'Friday lunch',ar:'غَدَاءُ الجُمْعَةِ',tag:'Daily',lines:[
+  L('On Friday the family gets together.',['يَوْمَ|on the day of|day','الجُمْعَةِ|Friday|the gathering|The word comes from "gathering", which is why Friday is the day of prayer and family.','تَجْتَمِعُ|gets together|meets;gathers','العَائِلَةُ|the family']),
+  L('My mother cooks mujaddara.',['أُمِّي|my mother','تَطْبُخُ|cooks','مُجَدَّرَةً|mujaddara|lentils with rice|A humble, much-loved dish of lentils and rice.']),
+  L('I chop the onions.',['أَنَا|I','أُقَطِّعُ|I chop|I cut up;I slice','البَصَلَ|the onions|the onion']),
+  L('My eyes water.',['عُيُونِي|my eyes|my springs|عَيْن means "eye" and also "spring of water".','تَدْمَعُ|water|shed tears']),
+  L('Everyone sits around the table.',['الجَمِيعُ|everyone|all','يَجْلِسُونَ|sit','حَوْلَ|around|about','السُّفْرَةِ|the dining table|the spread;a trip|In Levantine speech سَفْرَة also means "a trip".']),
+  L('We say "sahtayn" to each other.',['نَقُولُ|we say|we tell','لِبَعْضِنَا|to each other','صَحْتَيْن|bon appétit|two healths|Literally "two healths", said at meals.'])
+ ]},
+ {id:'rain',t:'A rainy day',ar:'يَوْمٌ مَاطِرٌ',tag:'Daily',lines:[
+  L('Today the rain is heavy.',['اليَوْمَ|today','المَطَرُ|the rain','شَدِيدٌ|heavy|strong;severe']),
+  L('The streets are full of water.',['الشَّوَارِعُ|the streets','مَلِيئَةٌ|full|filled','بِالمَاءِ|with water']),
+  L('I put on a coat and took an umbrella.',['لَبِسْتُ|I put on|I wore','مِعْطَفًا|a coat|an overcoat','وَأَخَذْتُ|and I took','مِظَلَّةً|an umbrella|a parasol']),
+  L('The bus was late.',['تَأَخَّرَ|was late|was delayed','البَاصُ|the bus','عَنْ|from|about','مَوْعِدِهِ|its time|its appointment']),
+  L('I arrived at the office soaked.',['وَصَلْتُ|I arrived|I reached','مُبَلَّلًا|soaked|wet','إِلَى|to','المَكْتَبِ|the office|the desk']),
+  L('I drank hot tea to warm up.',['شَرِبْتُ|I drank','شَايًا|tea','سَاخِنًا|hot|warm','لِأَتَدَفَّأَ|to warm up|so that I get warm'])
+ ]},
+ {id:'late',t:'Running late',ar:'تَأَخَّرْتُ عَنِ العَمَلِ',tag:'Work',lines:[
+  L('I overslept this morning.',['نِمْتُ|I slept','زِيَادَةً|too much|extra;an increase','هٰذَا|this','الصَّبَاحَ|the morning']),
+  L('I could not find a car.',['لَمْ|did not','أَجِدْ|I find|I get','سَيَّارَةً|a car|a taxi']),
+  L('I arrived half an hour late.',['وَصَلْتُ|I arrived','مُتَأَخِّرًا|late|delayed','نِصْفَ|half','سَاعَةٍ|an hour']),
+  L('The manager asked me for the reason.',['سَأَلَنِي|he asked me','المُدِيرُ|the manager|the boss;the director|Also said: رَئِيس (chief), الأُسْتَاذ (respectful) or the casual "بُوس".','عَنِ|about|from','السَّبَبِ|the reason|the cause']),
+  L('I explained the situation to him.',['شَرَحْتُ|I explained|I described','لَهُ|to him','المَوْقِفَ|the situation|the stand;the bus stop']),
+  L('He said "no problem, but don\'t do it again."',['قَالَ|he said|he told','لَا بَأْسَ|no problem|never mind;it\'s fine','لٰكِنْ|but|however','لَا تُكَرِّرْهَا|don\'t repeat it|don\'t do it again'])
+ ]},
+ {id:'market',t:'At the market',ar:'فِي السُّوقِ',tag:'Daily',lines:[
+  L('At the market I buy bread and cheese.',['فِي|in|at','السُّوقِ|the market|the bazaar','أَشْتَرِي|I buy','خُبْزًا|bread','وَجُبْنًا|and cheese']),
+  L('The seller says the price is fair.',['البَائِعُ|the seller|the vendor','يَقُولُ|says|tells','السِّعْرُ|the price|the rate','مُنَاسِبٌ|fair|suitable;appropriate']),
+  L('I tell him it is expensive.',['أَقُولُ|I say|I tell','لَهُ|to him','هٰذَا|this','غَالٍ|expensive|dear;precious']),
+  L('He laughs and lowers the price.',['يَضْحَكُ|he laughs','وَيُنَزِّلُ|and lowers|and brings down;and unloads','السِّعْرَ|the price']),
+  L('We agree on a good price.',['نَتَّفِقُ|we agree','عَلَى|on','سِعْرٍ|a price','جَيِّدٍ|good|fine;excellent']),
+  L('I thank him and go back home.',['أَشْكُرُهُ|I thank him','وَأَعُودُ|and I return|and I go back','إِلَى|to','البَيْتِ|the house|the home'])
+ ]},
+ {id:'morning',t:'A morning in Damascus',ar:'صَبَاحٌ فِي دِمَشْقَ',tag:'Daily',lines:[
+  L('My name is Sami.',['اِسْمِي|my name','سَامِي|Sami||A common first name.']),
+  L('I live in Damascus.',['أَنَا|I','أَعِيشُ|I live|I am alive;I make a living','فِي|in','دِمَشْقَ|Damascus||Many Syrians simply say الشَّام (ash-Shām).']),
+  L('Every morning I drink coffee.',['كُلَّ|every|each;all','صَبَاحٍ|morning','أَشْرَبُ|I drink','قَهْوَةً|coffee']),
+  L('Then I go to work.',['ثُمَّ|then|after that','أَذْهَبُ|I go|I head to;I leave','إِلَى|to','العَمَلِ|the work|the job']),
+  L('In the evening I come back tired.',['فِي|in|at','المَسَاءِ|the evening|the night','أَرْجِعُ|I come back|I return','مُتْعَبًا|tired|exhausted'])
+ ]},
+ {id:'olive',t:'The olive harvest',ar:'قِطَافُ الزَّيْتُونِ',tag:'Daily',lines:[
+  L('In autumn we go to the olive grove.',['فِي|in|at','الخَرِيفِ|autumn|fall','نَذْهَبُ|we go|we head','إِلَى|to','حَقْلِ|the field of|the farm of','الزَّيْتُونِ|the olives|the olive trees']),
+  L('We spread cloths under the trees.',['نَفْرُشُ|we spread|we lay out;we furnish','أَقْمِشَةً|cloths|fabrics','تَحْتَ|under|beneath','الأَشْجَارِ|the trees']),
+  L('My uncle shakes the branches with a stick.',['عَمِّي|my uncle|my father\'s brother','يَهُزُّ|shakes|rocks;swings','الأَغْصَانَ|the branches','بِعَصًا|with a stick']),
+  L('The children collect the olives in baskets.',['الأَوْلَادُ|the children|the boys;the sons','يَجْمَعُونَ|collect|gather;add up','الزَّيْتُونَ|the olives','فِي|in','سِلَالٍ|baskets']),
+  L('At noon we eat bread and olive oil.',['عِنْدَ|at|by;near','الظُّهْرِ|noon|midday;the back|ظَهْر also means "back" (of the body).','نَأْكُلُ|we eat','خُبْزًا|bread','وَزَيْتًا|and oil|and olive oil']),
+  L('In the evening we are tired but happy.',['فِي|in','المَسَاءِ|the evening|the night','نَحْنُ|we','مُتْعَبُونَ|tired|exhausted','لٰكِنَّنَا|but we','سُعَدَاءُ|happy|glad;lucky'])
+ ]},
+ {id:'sea',t:'A day at the sea',ar:'يَوْمٌ عَلَى البَحْرِ',tag:'Daily',lines:[
+  L('On Saturday we traveled to the sea.',['يَوْمَ|on the day of|day','السَّبْتِ|Saturday','سَافَرْنَا|we traveled|we set out','إِلَى|to','البَحْرِ|the sea|the coast']),
+  L('The water was cold but clear.',['كَانَ|was','المَاءُ|the water','بَارِدًا|cold|cool','لٰكِنَّهُ|but it','صَافٍ|clear|pure']),
+  L('The children built a sandcastle.',['بَنَى|built|constructed','الأَوْلَادُ|the children','قَلْعَةً|a castle|a fortress','مِنَ|from|of','الرَّمْلِ|the sand']),
+  L('I swam for a little while.',['سَبَحْتُ|I swam','قَلِيلًا|a little|a bit;few']),
+  L('We ate grilled fish at a restaurant.',['أَكَلْنَا|we ate','سَمَكًا|fish','مَشْوِيًّا|grilled|roasted','فِي|in|at','مَطْعَمٍ|a restaurant']),
+  L('We went home with sunburned faces.',['رَجَعْنَا|we went back|we returned','إِلَى|to','البَيْتِ|the house|the home','وَوُجُوهُنَا|and our faces','مُحْتَرِقَةٌ|burned|scorched'])
+ ]},
+ {id:'tap',t:'Fixing the tap',ar:'إِصْلَاحُ الحَنَفِيَّةِ',tag:'Daily',lines:[
+  L('The kitchen tap is dripping.',['الحَنَفِيَّةُ|the tap|the faucet','فِي|in','المَطْبَخِ|the kitchen','تُقَطِّرُ|drips|leaks']),
+  L('I could not sleep because of the noise.',['لَمْ أَسْتَطِعِ|I could not|I was unable','النَّوْمَ|sleep|sleeping','بِسَبَبِ|because of|due to','الصَّوْتِ|the noise|the sound;the voice']),
+  L('In the morning I called the plumber.',['فِي|in','الصَّبَاحِ|the morning','اِتَّصَلْتُ|I called|I contacted','بِالسَّبَّاكِ|the plumber']),
+  L('He came with a box of tools.',['جَاءَ|he came|he arrived','مَعَ|with','صُنْدُوقِ|a box of|a chest of','العُدَّةِ|the tools|the equipment']),
+  L('He changed a small part in five minutes.',['غَيَّرَ|he changed|he altered','قِطْعَةً|a piece|a part','صَغِيرَةً|small','فِي|in','خَمْسِ|five','دَقَائِقَ|minutes|fine details']),
+  L('I paid him and thanked him.',['دَفَعْتُ|I paid|I pushed','لَهُ|to him','وَشَكَرْتُهُ|and I thanked him'])
+ ]},
+ {id:'phone',t:'A phone call',ar:'مُكَالَمَة',tag:'Shami',lines:[
+  L('Hello, how are you, Sami?',['أَلُو|hello|(said when answering a call)','كِيفَك|how are you?','يَا|oh|hey','سَامِي|Sami']),
+  L('Thank God, and you?',['الحَمْدُلِلَّه|thank God|praise be to God|The usual answer to "how are you?"','وَإِنْتَ|and you|and you (to a man)']),
+  L('I am outside, I will call you later.',['أَنَا|I','بَرَّا|outside|out;abroad','رَح|will|going to','كَلِّمَك|call you|talk to you','بَعْدِين|later|afterwards']),
+  L('The signal is weak, I cannot hear you.',['الشَّبَكَة|the signal|the network;the net','ضَعِيفَة|weak|feeble','وَمَا|and not|and no','بَسْمَعَك|I hear you|I listen to you']),
+  L('Send me a message on WhatsApp.',['ابْعَتْلِي|send me','رِسَالَة|a message|a letter','عَالوَاتْسَاب|on WhatsApp']),
+  L('Okay, God keep you, goodbye.',['طَيِّب|okay|fine;tasty','الله|God','يِحْفَظَك|keep you|protect you','مَعَ|with','السَّلَامَة|safety|peace;goodbye'])
+ ]},
+ {id:'school',t:'School morning',ar:'صَبَاحُ المَدْرَسَةِ',tag:'Daily',lines:[
+  L('My daughter wakes up at seven.',['بِنْتِي|my daughter|my girl','تَسْتَيْقِظُ|wakes up|gets up','عَلَى|at|on','السَّاعَةِ|o\'clock|the hour','السَّابِعَةِ|the seventh']),
+  L('She puts on her uniform and combs her hair.',['تَلْبَسُ|she puts on|she wears','الزِّيَّ|the uniform|the style;the dress','المَدْرَسِيَّ|school (adjective)','وَتُسَرِّحُ|and she combs|and she brushes','شَعْرَهَا|her hair']),
+  L('I prepare a sandwich for her.',['أُحَضِّرُ|I prepare|I get ready','لَهَا|for her','سَنْدُوِيشَةً|a sandwich']),
+  L('She puts her books in the bag.',['تَضَعُ|she puts|she places','كُتُبَهَا|her books','فِي|in','الحَقِيبَةِ|the bag|the suitcase']),
+  L('The school bus arrives at the corner.',['يَصِلُ|arrives|reaches','بَاصُ|the bus of|bus','المَدْرَسَةِ|the school','إِلَى|to','الزَّاوِيَةِ|the corner|the angle']),
+  L('She waves and gets on.',['تُلَوِّحُ|she waves|she signals','بِيَدِهَا|with her hand','وَتَصْعَدُ|and gets on|and goes up;and climbs'])
+ ]},
+ {id:'haircut',t:'At the barber',ar:'عِنْدَ الحَلَّاقِ',tag:'Daily',lines:[
+  L('I went to the barber on Thursday.',['ذَهَبْتُ|I went','إِلَى|to','الحَلَّاقِ|the barber','يَوْمَ|on the day of','الخَمِيسِ|Thursday']),
+  L('There were three men waiting.',['كَانَ|were|was','هُنَاكَ|there','ثَلَاثَةُ|three','رِجَالٍ|men','يَنْتَظِرُونَ|waiting|they wait']),
+  L('I read an old magazine.',['قَرَأْتُ|I read|I recited','مَجَلَّةً|a magazine|a journal','قَدِيمَةً|old|ancient']),
+  L('He asked me: how do you want the cut?',['سَأَلَنِي|he asked me','كَيْفَ|how','تُرِيدُ|you want','القَصَّةَ|the haircut|the story;the tale']),
+  L('I said: short on the sides.',['قُلْتُ|I said|I told','قَصِيرَةً|short','مِنَ|from|on','الجَانِبَيْنِ|the two sides']),
+  L('I looked in the mirror and liked it.',['نَظَرْتُ|I looked|I gazed','فِي|in','المِرْآةِ|the mirror','وَأَعْجَبَتْنِي|and it pleased me|and I liked it'])
+ ]},
+ {id:'wedding',t:'The wedding',ar:'حَفْلَةُ العُرْسِ',tag:'Daily',lines:[
+  L('Tonight is my cousin\'s wedding.',['اللَّيْلَةَ|tonight|this night','عُرْسُ|the wedding of','ابْنِ|the son of','عَمِّي|my uncle|my paternal uncle|"ابن عمي" literally means "son of my uncle", which is a cousin.']),
+  L('I wear the best suit I have.',['أَلْبَسُ|I wear|I put on','أَحْسَنَ|the best|the finest','بَدْلَةٍ|a suit','عِنْدِي|I have|at my place']),
+  L('The hall is full of people and music.',['القَاعَةُ|the hall|the room','مَلِيئَةٌ|full|filled','بِالنَّاسِ|with people','وَالمُوسِيقَى|and music']),
+  L('The groom and the bride enter smiling.',['يَدْخُلُ|enters|goes in','العَرِيسُ|the groom','وَالعَرُوسُ|and the bride','مُبْتَسِمَيْنِ|smiling']),
+  L('We dance the dabke in a circle.',['نَرْقُصُ|we dance','الدَّبْكَةَ|the dabke|the Levantine line dance','فِي|in','دَائِرَةٍ|a circle|a department']),
+  L('At midnight we eat the cake.',['عِنْدَ|at','مُنْتَصَفِ|the middle of','اللَّيْلِ|the night','نَأْكُلُ|we eat','الكَعْكَةَ|the cake'])
+ ]},
+ {id:'dinner',t:'Cooking dinner',ar:'تَحْضِيرُ العَشَاءِ',tag:'Daily',lines:[
+  L('I come home hungry.',['أَرْجِعُ|I come back|I return','إِلَى|to','البَيْتِ|the house|the home','جَائِعًا|hungry']),
+  L('There are eggs and tomatoes in the fridge.',['فِي|in','الثَّلَّاجَةِ|the fridge|the refrigerator','بَيْضٌ|eggs','وَبَنْدُورَةٌ|and tomatoes|and a tomato|The everyday Levantine word. Formal Arabic says طَمَاطِم.']),
+  L('I fry the onion in a little oil.',['أَقْلِي|I fry|I sauté','البَصَلَ|the onion','بِقَلِيلٍ|with a little','مِنَ|of','الزَّيْتِ|the oil']),
+  L('I add the tomatoes, then the eggs.',['أُضِيفُ|I add|I put in','البَنْدُورَةَ|the tomatoes','ثُمَّ|then|after that','البَيْضَ|the eggs']),
+  L('The smell fills the house.',['تَمْلَأُ|fills','الرَّائِحَةُ|the smell|the scent;the aroma','البَيْتَ|the house']),
+  L('We eat with bread and tea.',['نَأْكُلُ|we eat','مَعَ|with|along with','الخُبْزِ|the bread','وَالشَّايِ|and the tea'])
+ ]}
+];
+
+
+// sayings = [arabic, meaning, literal, note]
+var SAYINGS=[
+ ['إِيدِ وَحْدَة مَا بْتِصَفِّق','Cooperation gets things done.','One hand cannot clap.','A favorite for teamwork and community work.'],
+ ['جَارَك قَبْل دَارَك','Choose your neighbor before your house.','Your neighbor before your home.','Good neighbors matter more than a nice building.'],
+ ['القِرْش الأَبْيَض لِلْيَوْم الأَسْوَد','Save for a rainy day.','The white coin for the black day.','Said about saving money.'],
+ ['إِجَا يْكَحِّلْهَا عَمَاهَا','He tried to help and made it worse.','He came to put kohl on her eye and blinded her.','Used when good intentions end badly.'],
+ ['اللِّي بِيْجَرِّب المُجَرَّب عَقْلُو مْخَرَّب','Do not repeat a mistake that is already known.','Whoever tries the tried has a spoiled mind.',''],
+ ['عُصْفُور بِالإِيد وَلَا عَشَرَة عَالشَّجَرَة','A sure thing is better than a risky promise.','A bird in the hand, not ten on the tree.',''],
+ ['كُلّ تَأْخِيرَة فِيهَا خِيرَة','Delays often turn out for the best.','Every delay has some good in it.','A friendly thing to say when plans change.'],
+ ['مَا حَكّ جِلْدَك مِثْل ظُفْرَك','Rely on yourself first.','Nothing scratches your skin like your own nail.',''],
+ ['الحَكِي مَا عَلَيْه جَمْرَك','Talk is free.','Speech has no customs duty.','Said to someone who promises a lot.'],
+ ['العِلْم فِي الصِّغَر كَالنَّقْش عَلَى الحَجَر','What you learn young stays for life.','Learning when small is like carving in stone.','A good one for a new learner.']
+];
+
+/* ---------- Helpers ---------- */
+var HARAKAT=/[ً-ْٰ]/g;
+var KEY='yalla-arabic-v2';
+var S={card:{},used:{},streak:{last:'',count:0},daily:{date:'',score:null},reviews:{date:'',n:0},read:{},prefs:{mode:'light',tr:false}};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);S.card=o.card||{};S.used=o.used||{};S.streak=o.streak||S.streak;S.daily=o.daily||S.daily;S.reviews=o.reviews||S.reviews;S.read=o.read||{};var p=o.prefs||{};S.prefs={mode:(p.mode==='full'||p.mode==='none')?p.mode:'light',tr:!!p.tr};}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+// Light mode keeps the vowels inside a word and drops the ending marks (case endings, sukun, tanween).
+function dv(s){
+  var m=S.prefs.mode;
+  if(m==='full')return s;
+  if(m==='none')return s.replace(HARAKAT,'');
+  return s.replace(/[ً-ٍْٰ]/g,'').replace(/[َُِ](?=[\s،؟.!:]|$)/g,'');
+}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function today(){return ymd(new Date());}
+function yesterday(){var d=new Date();d.setDate(d.getDate()-1);return ymd(d);}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffle(a,r){for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function lruOrder(arr,keyFn){var a=shuffle(arr.slice(),Math.random);a.sort(function(x,y){return (S.used[keyFn(x)]||0)-(S.used[keyFn(y)]||0);});return a;}
+function markUsed(keys){var t=Date.now();keys.forEach(function(k){S.used[k]=t;});save();}
+function confetti(){var cs=['var(--accent)','var(--green)','var(--hl)'],h='<div class="confetti" aria-hidden="true">';for(var i=0;i<18;i++){h+='<i style="left:'+(4+i*5.2)+'%;--cc:'+cs[i%3]+';animation-delay:'+((i%6)*0.12)+'s"></i>';}return h+'</div>';}
+var SPK='<svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+var CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- Sound ----------
+   First choice: the device's own Arabic voice. If it is missing or stays silent,
+   every speaker button becomes a link that opens Google Translate with the word. */
+var soundFail=false;
+function gurl(t){return 'https://translate.google.com/?sl=ar&tl=en&op=translate&text='+encodeURIComponent(t.replace(HARAKAT,''));}
+function snd(text,k,extra){
+  var cls='snd'+(extra?' '+extra:'');
+  if(soundFail)return '<a class="'+cls+'" href="'+gurl(text)+'" target="_blank" rel="noopener" aria-label="Hear it on Google Translate">'+SPK+'</a>';
+  return '<button class="'+cls+'" data-a="speak" data-k="'+k+'" aria-label="Listen">'+SPK+'</button>';
+}
+function sndBtn(text,k,label){
+  if(soundFail)return '<a class="btn sm" href="'+gurl(text)+'" target="_blank" rel="noopener">'+SPK+label+'</a>';
+  return '<button class="btn sm" data-a="speak" data-k="'+k+'">'+SPK+label+'</button>';
+}
+var toastTimer=null;
+function toast(m,ms){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true;},ms||2800);}
+function soundProblem(){
+  if(soundFail)return;
+  soundFail=true;render();
+  toast('No sound from this device. The speaker buttons now open Google Translate, where you can tap its speaker.',8000);
+}
+function fnv(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
+var DEC={},seqId=0,clipTok=0,node=null,AC=null,IDX=null,BIN=null,bankLoading=null;
+function audioCtx(){
+  if(!AC){
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(!C)return null;
+    AC=new C();
+    try{var b=AC.createBuffer(1,1,22050),u=AC.createBufferSource();u.buffer=b;u.connect(AC.destination);u.start(0);}catch(e){}
+  }
+  try{if(AC.state==='suspended')AC.resume();}catch(e){}
+  return AC;
+}
+function loadBank(){
+  if(bankLoading)return bankLoading;
+  bankLoading=Promise.all([
+    fetch('audio/index.json').then(function(r){if(!r.ok)throw new Error('index');return r.json();}),
+    fetch('audio/bank.mp3').then(function(r){if(!r.ok)throw new Error('bank');return r.arrayBuffer();})
+  ]).then(function(x){IDX=x[0];BIN=x[1];}).catch(function(e){bankLoading=null;throw e;});
+  return bankLoading;
+}
+function decodeBuf(c,buf){
+  return new Promise(function(res,rej){
+    var pr=c.decodeAudioData(buf,res,rej);
+    if(pr&&pr.then)pr.then(res,rej);
+  });
+}
+function stopAll(){
+  seqId++;clipTok++;
+  try{if(node){node.onended=null;node.stop();node=null;}}catch(e){}
+  try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
+}
+function playClip(text,done,fail){
+  var c=audioCtx();
+  if(!c){fail();return;}
+  var tok=++clipTok;
+  loadBank().then(function(){
+    var e=IDX[fnv(text)];
+    if(!e)throw new Error('missing');
+    var key=fnv(text);if(DEC[key])return DEC[key];return decodeBuf(c,BIN.slice(e[0],e[0]+e[1])).then(function(b){DEC[key]=b;return b;});
+  }).then(function(buf){
+    if(tok!==clipTok)return;
+    var n=c.createBufferSource();
+    n.buffer=buf;n.connect(c.destination);
+    n.onended=function(){if(tok===clipTok&&node===n){node=null;if(done)done();}};
+    node=n;n.start(0);
+  }).catch(function(){if(tok===clipTok)fail();});
+}
+function speak(text){
+  stopAll();
+  playClip(text,null,function(){speakDevice(text);});
+}
+function speakSeq(texts){
+  stopAll();
+  var my=seqId,i=0;
+  (function next(){
+    if(my!==seqId||i>=texts.length)return;
+    var t=texts[i++];
+    playClip(t,function(){setTimeout(next,250);},function(){speakDevice(texts.join('. '));});
+  })();
+}
+function speakDevice(text){
+  try{
+    var syn=window.speechSynthesis;
+    if(!syn||typeof SpeechSynthesisUtterance==='undefined'){soundProblem();return;}
+    var voices=syn.getVoices(),v=null;
+    for(var i=0;i<voices.length;i++){if(/^ar/i.test(voices[i].lang)){v=voices[i];break;}}
+    if(voices.length&&!v){soundProblem();return;}
+    syn.cancel();
+    var u=new SpeechSynthesisUtterance(String(text).replace(/[؟?،]/g,' '));
+    u.lang=v?v.lang:'ar-SA';u.rate=0.8;if(v)u.voice=v;
+    var started=false;
+    u.onstart=function(){started=true;};
+    u.onerror=function(){if(!started)soundProblem();};
+    syn.speak(u);
+    setTimeout(function(){if(!started&&!(syn.speaking)){soundProblem();}},2500);
+  }catch(e){soundProblem();}
+}
+try{if(window.speechSynthesis){window.speechSynthesis.getVoices();}}catch(e){}
+
+/* ---------- Streak ---------- */
+function curStreak(){var l=S.streak.last;return(l===today()||l===yesterday())?S.streak.count:0;}
+function renderStreak(){
+  var n=curStreak();
+  $('#streak').innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1.2 2.3 2 2.5C11 7.5 11 4.5 12 2z"/></svg>'+(n>0?n+(n===1?' day':' days'):'Start a streak');
+}
+function markPracticed(){
+  var t=today();if(S.streak.last===t)return;
+  S.streak.count=(S.streak.last===yesterday())?S.streak.count+1:1;
+  S.streak.last=t;save();renderStreak();
+}
+function countReview(){
+  var t=today();if(S.reviews.date!==t){S.reviews={date:t,n:0};}
+  S.reviews.n++;save();
+  if(S.reviews.n>=10)markPracticed();
+}
+function pills(arr,label){
+  if(!arr||!arr.length)return '';
+  return '<div class="pills'+(label?' left':'')+'">'+(label?'<span class="lead-l">'+label+'</span>':'')+arr.map(function(m){return '<span class="pill">'+esc(m)+'</span>';}).join('')+'</div>';
+}
+
+/* ---------- Topics and cards ---------- */
+var DAY=86400000,INTERVAL=[0,1,3,7,21];
+var T={view:'home',i:0,open:-1};
+var C={scope:0,queue:[],flipped:false,state:'play',cur:null,total:0,lapsed:{},fromHome:false};
+function ck(d,i){return DECKS[d].id+':'+i;}
+function ent(d,i){return S.card[ck(d,i)];}
+function isDue(e){return !!e&&(Date.now()-e.t>=INTERVAL[Math.min(e.b,4)]*DAY);}
+function refs(scope){var r=[];DECKS.forEach(function(d,di){if(scope<0||scope===di)d.cards.forEach(function(_,i){r.push([di,i]);});});return r;}
+function deckStats(di){var n=DECKS[di].cards.length,learned=0,due=0,fresh=0;DECKS[di].cards.forEach(function(_,i){var e=ent(di,i);if(!e)fresh++;else{if(e.b>=3)learned++;if(isDue(e))due++;}});return {n:n,learned:learned,due:due,fresh:fresh};}
+function cardOf(r){return DECKS[r[0]].cards[r[1]];}
+// A round holds up to 10 words: a few that are due for review, the rest new. Words seen recently stay out of the way.
+function buildQueue(scope,practice){
+  C.scope=scope;C.lapsed={};C.flipped=false;
+  var all=refs(scope),fresh=[],due=[];
+  all.forEach(function(r){var e=ent(r[0],r[1]);if(!e)fresh.push(r);else if(isDue(e))due.push(r);});
+  shuffle(fresh,Math.random);
+  due.sort(function(a,b){return ent(a[0],a[1]).t-ent(b[0],b[1]).t;});
+  var nDue=Math.min(due.length,fresh.length?3:10);
+  var q=due.slice(0,nDue);
+  q=q.concat(fresh.slice(0,10-q.length));
+  if(q.length<10)q=q.concat(due.slice(nDue,nDue+10-q.length));
+  var seen={};q=q.filter(function(r){var k=r.join();if(seen[k])return false;seen[k]=1;return true;}).slice(0,10);
+  if(!q.length&&practice){
+    q=all.slice().sort(function(a,b){return ((ent(a[0],a[1])||{}).t||0)-((ent(b[0],b[1])||{}).t||0);}).slice(0,10);
+  }
+  C.queue=shuffle(q,Math.random);C.total=C.queue.length;C.state=C.queue.length?'play':'done';
+}
+function tileHtml(d,di){
+  var st=deckStats(di);
+  return '<button class="tile" style="--tc:var(--t'+(di%8)+')" data-a="topen" data-i="'+di+'"><span class="tar" lang="ar" dir="rtl">'+esc(dv(d.ar))+'</span><span><span class="ten">'+esc(d.name)+'</span><span class="tct" style="display:block">'+st.learned+' / '+st.n+' learned'+(st.due?' · '+st.due+' to review':'')+'</span><span class="tbar" style="display:block"><i style="width:'+(st.learned/st.n*100)+'%"></i></span></span></button>';
+}
+
+T.q='';T.so='';
+function norm1(s){return String(s).replace(HARAKAT,'').replace(/[أإآ]/g,'ا').toLowerCase().trim();}
+function homeBody(due,fresh){
+  if(due===undefined){due=0;fresh=0;refs(-1).forEach(function(r){var e=ent(r[0],r[1]);if(!e)fresh++;else if(isDue(e))due++;});}
+  if(T.q&&T.q.trim()){return resultsHtml();}
+  var r=refs(-1),w=r[hash('wod-'+today())%r.length],c=cardOf(w);
+  var h='<div class="wod"><div class="wt"><div class="lbl">Word of the day</div><div class="wa" lang="ar" dir="rtl">'+esc(dv(c[0]))+'</div><div class="we">'+esc(c[2])+'</div><div class="wsub">'+esc(c[1])+' · '+esc(DECKS[w[0]].name)+'</div></div>'+snd(c[0],'wod','sm')+'</div>';
+  h+='<div class="today"><div class="tx"><b>Mixed round</b><span>'+(due?due+' words ready to review':'Ten words from all topics')+(fresh&&due?' and new ones':'')+'</span></div><button class="btn primary" data-a="mix">Start</button></div>';
+  h+='<div class="tiles">'+DECKS.map(tileHtml).join('')+'</div>';
+  return h;
+}
+function resultsHtml(){
+  var q=norm1(T.q),res=[];
+  DECKS.forEach(function(d,di){d.cards.forEach(function(c,i){
+    var hay=[norm1(c[0]),norm1(c[2]),norm1(c[1])].concat((c[5]||[]).map(norm1)).join(' | ');
+    if(hay.indexOf(q)>=0)res.push([di,i]);
+  });});
+  if(!res.length)return '<p class="lead">No word found for "'+esc(T.q)+'". Try a shorter spelling.</p>';
+  var h='<p class="lbl" style="margin-bottom:8px">'+res.length+(res.length===1?' word':' words')+'</p><div class="wl">';
+  res.slice(0,40).forEach(function(r){
+    var c=cardOf(r),k=r[0]+':'+r[1],open=T.so===k;
+    h+='<div class="wi"><button class="wh" data-a="sopen" data-k="'+k+'"><span class="we">'+esc(c[2])+'<small style="display:block;color:var(--muted);font-weight:600;font-size:.78rem">'+esc(DECKS[r[0]].name)+'</small></span><span class="wa" lang="ar" dir="rtl">'+esc(dv(c[0]))+'</span></button>';
+    if(open){h+='<div class="wd"><div class="top"><span class="tr">'+esc(c[1])+'</span>'+snd(c[0],'sr','sm')+'</div>'+pills(c[5],'Also')+(c[3]?'<div class="exa" lang="ar" dir="rtl">'+esc(dv(c[3]))+'</div><div class="exe">'+esc(c[4])+'</div>':'')+(c[6]?'<p class="note" style="margin-top:0">'+esc(c[6])+'</p>':'')+'</div>';}
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function renderTopics(){
+  var h='';
+  if(T.view==='study'){renderCards();return;}
+  if(T.view==='home'){
+    var due=0,fresh=0,learned=0,total=0;
+    refs(-1).forEach(function(r){var e=ent(r[0],r[1]);total++;if(!e)fresh++;else{if(isDue(e))due++;if(e.b>=3)learned++;}});
+    h+='<div class="hello"><h1>What shall we learn today?</h1><p>'+learned+' of '+total+' words learned. Pick a topic, or start a mixed round.</p></div>';
+    h+='<input class="search" id="q" type="search" placeholder="Search a word in English or Arabic" aria-label="Search words" value="'+esc(T.q||'')+'" autocomplete="off">';
+    h+='<div id="homebody">'+homeBody(due,fresh)+'</div>';
+  }else{
+    var d=DECKS[T.i],st=deckStats(T.i);
+    h+='<button class="back" data-a="thome">&larr; All topics</button>';
+    h+='<div class="thead" style="--tc:var(--t'+(T.i%8)+')"><div class="tar" lang="ar" dir="rtl">'+esc(dv(d.ar))+'</div><h2>'+esc(d.name)+'</h2><p>'+esc(d.sub)+'</p></div>';
+    h+='<div class="meter"><div class="meter-l"><span>Words learned</span><b>'+st.learned+' / '+st.n+'</b></div><div class="bar"><i style="width:'+(st.learned/st.n*100)+'%"></i></div></div>';
+    h+='<div class="row" style="margin-top:0"><button class="btn primary" data-a="study">Study cards</button><button class="btn green" data-a="tmatch">Match game</button></div>';
+    h+='<div class="sec">All '+st.n+' words</div><div class="wl">';
+    d.cards.forEach(function(c,i){
+      var e=ent(T.i,i),open=T.open===i;
+      h+='<div class="wi"><button class="wh" data-a="wopen" data-i="'+i+'" aria-expanded="'+open+'"><span class="dot'+(e&&e.b>=3?' on':'')+'"></span><span class="we">'+esc(c[2])+'</span><span class="wa" lang="ar" dir="rtl">'+esc(dv(c[0]))+'</span></button>';
+      if(open){
+        h+='<div class="wd"><div class="top"><span class="tr">'+esc(c[1])+'</span>'+snd(c[0],'wl','sm')+'</div>';
+        h+=pills(c[5],'Also');
+        if(c[3])h+='<div class="exa" lang="ar" dir="rtl">'+esc(dv(c[3]))+'</div><div class="exe">'+esc(c[4])+'</div>';
+        if(c[6])h+='<p class="note" style="margin-top:0">'+esc(c[6])+'</p>';
+        h+='</div>';
+      }
+    });
+    h+='</div>';
+  }
+  $('#view').innerHTML=h;
+}
+function renderCards(){
+  var h='<button class="back" data-a="cback">&larr; '+(C.scope<0?'All topics':'Back to '+esc(DECKS[C.scope].name))+'</button>';
+  if(C.state==='done'||!C.queue.length){
+    var st=C.scope<0?null:deckStats(C.scope);
+    var anyDue=refs(C.scope).some(function(r){var e=ent(r[0],r[1]);return !e||isDue(e);});
+    h+=confetti()+'<div class="panel center"><h2>'+(anyDue?'Round finished':'All caught up')+'</h2><p class="mt" style="color:var(--muted)">'+(anyDue?'Words you missed come back later, so they stick without piling up.':'Nothing is due right now. The words you learned will return in a few days, just before you would forget them.')+'</p>';
+    h+='<div class="row">'+(anyDue?'<button class="btn primary" data-a="next">Next round</button>':'<button class="btn" data-a="practice">Practice anyway</button><button class="btn primary" data-a="cback">Done</button>')+'</div></div>';
+    C.cur=null;
+  }else{
+    var done=C.total-C.queue.length;
+    h+='<div class="dots">'+Array.apply(null,Array(C.total)).map(function(_,i){return '<i class="'+(i<done?'on':i===done?'cur':'')+'"></i>';}).join('')+'</div>';
+    var r=C.queue[0],c=cardOf(r);C.cur=c;
+    h+='<div class="fc-wrap">'+snd(c[0],'card');
+    h+='<button class="fc'+(C.flipped?' back':'')+'" data-a="flip" aria-label="Flashcard. Tap to turn over.">';
+    h+='<span class="ar" lang="ar" dir="rtl">'+esc(dv(c[0]))+'</span>';
+    if(!C.flipped){
+      if(S.prefs.tr)h+='<span class="tr">'+esc(c[1])+'</span>';
+      h+='<span class="hint">Tap to reveal</span>';
+    }else{
+      h+='<span class="tr">'+esc(c[1])+'</span><span class="en">'+esc([c[2]].concat(c[5]||[]).join(' / '))+'</span>';
+      if(c[3])h+='<span class="ex"><span class="ar" lang="ar" dir="rtl">'+esc(dv(c[3]))+'</span><span class="exen">'+esc(c[4])+'</span></span>';
+      if(c[6])h+='<span class="note">'+esc(c[6])+'</span>';
+    }
+    h+='</button></div>';
+    if(!C.flipped){h+='<div class="row"><button class="btn primary" data-a="flip">Show answer</button></div>';}
+    else{h+='<div class="row"><button class="btn" data-a="again">Again</button><button class="btn primary" data-a="got">Got it</button></div>';}
+    h+='<p class="center mt" style="color:var(--muted);font-size:.85rem">'+C.queue.length+' left in this round</p>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Sentence builder ---------- */
+var B={order:null,pos:0,words:[],bank:[],placed:[],status:'idle'};
+function startSentence(){
+  if(!B.order||B.pos>=B.order.length){B.order=lruOrder(SENT.map(function(_,i){return i;}),function(i){return 's'+i;});B.pos=0;}
+  B.words=SENT[B.order[B.pos]][0].split(' ');
+  var ident=B.words.map(function(_,i){return i;}).join();
+  var idx=B.words.map(function(_,i){return i;});
+  var tries=0;
+  do{shuffle(idx,Math.random);tries++;}while(tries<10&&idx.join()===ident);
+  B.bank=idx;B.placed=[];B.status='idle';
+}
+function renderBuild(){
+  if(!B.order)startSentence();
+  var s=SENT[B.order[B.pos]];
+  var h=BACK+'<div class="panel"><div class="lbl">Sentence '+(B.pos+1)+' of '+B.order.length+'</div>';
+  h+='<div class="lbl" style="margin-top:12px">Say in Arabic</div><div class="big-en">'+esc(s[1])+'</div>';
+  h+='<div class="zone ans'+(B.status==='right'?' ok':B.status==='wrong'?' no':'')+'" aria-label="Your sentence">';
+  B.placed.forEach(function(wi){h+='<button class="chip" lang="ar" data-a="unplace" data-w="'+wi+'"'+(B.status==='right'?' disabled':'')+'>'+esc(dv(B.words[wi]))+'</button>';});
+  h+='</div>';
+  if(B.status!=='right'){
+    h+='<div class="zone" aria-label="Word bank">';
+    B.bank.forEach(function(wi){h+='<button class="chip" lang="ar" data-a="place" data-w="'+wi+'">'+esc(dv(B.words[wi]))+'</button>';});
+    h+='</div>';
+  }
+  if(B.status==='wrong')h+='<p class="msg bad">Not quite. Tap a word to move it back, then try again.</p>';
+  if(B.status==='right')h+='<p class="msg good">Correct. Well done.</p>';
+  h+='</div>';
+  if(B.status==='right'){
+    h+='<div class="row">'+sndBtn(s[0],'sent','Listen')+'<button class="btn primary" data-a="nextsent">Next sentence</button></div>';
+  }else{
+    h+='<div class="row"><button class="btn" data-a="resetsent">Reset</button><button class="btn primary" data-a="check"'+(B.bank.length?' disabled':'')+'>Check</button></div>';
+    if(B.status==='wrong')h+='<div class="row"><button class="btn sm" data-a="showans">Show the answer</button></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Quiz ---------- */
+var Q={mode:'daily',qs:[],pos:0,score:0,picked:-1,state:'intro'};
+function makeQuiz(seed){
+  var r=rng(hash(seed));
+  var all=[];DECKS.forEach(function(d,di){d.cards.forEach(function(c){all.push({d:di,c:c});});});
+  var pick=(seed.indexOf('daily')===0?shuffle(all.slice(),r):lruOrder(all,function(x){return x.c[0];})).slice(0,5);
+  if(seed.indexOf('daily')!==0)markUsed(pick.map(function(p){return p.c[0];}));
+  return pick.map(function(p,n){
+    var type=n%2===0?'ar2en':'en2ar';
+    var pool=all.filter(function(x){return x.c!==p.c&&x.d===p.d&&x.c[2]!==p.c[2];});
+    var ds=shuffle(pool,r).slice(0,3);
+    var opts=shuffle([p].concat(ds),r).map(function(x){return {t:type==='ar2en'?x.c[2]:x.c[0],ok:x===p};});
+    return {type:type,c:p.c,opts:opts};
+  });
+}
+function startQuiz(mode){
+  Q.mode=mode;Q.qs=makeQuiz(mode==='daily'?'daily-'+today():'practice-'+Math.random());
+  Q.pos=0;Q.score=0;Q.picked=-1;Q.state='play';
+}
+function renderQuiz(){
+  var h=BACK;
+  if(Q.state==='intro'){
+    if(S.daily.date===today()){
+      h+='<div class="panel center"><div class="lbl">Today\'s quiz</div><div class="score">'+S.daily.score+' / 5</div><p style="color:var(--muted)">Done for today. Come back tomorrow for five new questions.</p><div class="row"><button class="btn primary" data-a="startq" data-m="practice">Practice more</button></div></div>';
+    }else{
+      h+='<div class="panel center"><div class="lbl">Daily quiz</div><h2 class="mt">Five questions, about two minutes</h2><p class="mt" style="color:var(--muted)">Finish it to keep your streak going.</p><div class="row"><button class="btn primary" data-a="startq" data-m="daily">Start</button></div></div>';
+    }
+  }else if(Q.state==='play'){
+    var q=Q.qs[Q.pos];
+    h+='<div class="dots">'+Q.qs.map(function(_,i){return '<i class="'+(i<Q.pos?'on':i===Q.pos?'cur':'')+'"></i>';}).join('')+'</div>';
+    h+='<div class="panel"><div class="q-center"><div class="lbl">'+(q.type==='ar2en'?'What does this mean?':'Which word means')+'</div>';
+    if(q.type==='ar2en'){h+='<div class="q-ar" lang="ar" dir="rtl">'+esc(dv(q.c[0]))+'</div>'+snd(q.c[0],'q','sm');}
+    else{h+='<div class="big-en" style="font-size:1.8rem">'+esc(q.c[2])+'</div>';}
+    h+='</div><div class="opts">';
+    q.opts.forEach(function(o,i){
+      var cls='opt'+(q.type==='en2ar'?' ar':'');
+      if(Q.picked>=0){if(o.ok)cls+=' right';else if(i===Q.picked)cls+=' wrong';}
+      h+='<button class="'+cls+'" data-a="pick" data-i="'+i+'"'+(Q.picked>=0?' disabled':'')+(q.type==='en2ar'?' lang="ar"':'')+'>'+esc(q.type==='en2ar'?dv(o.t):o.t)+'</button>';
+    });
+    h+='</div>';
+    if(Q.picked>=0){
+      var good=q.opts[Q.picked].ok;
+      h+='<p class="msg '+(good?'good':'bad')+'">'+(good?'Correct.':'Not this time. '+esc(dv(q.c[0]))+' means "'+esc(q.c[2])+'".')+'</p>';
+      h+='<div class="row"><button class="btn primary" data-a="nextq">'+(Q.pos===Q.qs.length-1?'See my score':'Next')+'</button></div>';
+    }
+    h+='</div>';
+  }else{
+    var msg=Q.score===5?'Perfect. Mumtaz!':Q.score>=3?'Nice work. Keep going.':'Good start. Every round helps.';
+    h+='<div class="panel center"><div class="lbl">'+(Q.mode==='daily'?'Today\'s quiz':'Practice round')+'</div><div class="score">'+Q.score+' / 5</div><p style="color:var(--muted)">'+msg+'</p><div class="row"><button class="btn" data-a="startq" data-m="practice">Practice more</button><button class="btn primary" data-a="gocards">Review cards</button></div></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Stories ---------- */
+var ST={view:'list',i:0,sel:null,eng:false,say:-1};
+function plainStory(s){return s.lines.map(function(l){return l.w.map(function(w){return w[0];}).join(' ');}).join('. ');}
+function renderStories(){
+  var h='';
+  if(ST.view==='list'){
+    h+='<p class="lead">Short stories about work and daily life. Tap any word to see all its meanings.</p><div class="slist">';
+    STORIES.forEach(function(s,i){
+      h+='<button class="sitem" data-a="open" data-i="'+i+'"><span class="st"><b>'+esc(s.t)+'</b><small>'+esc(s.tag)+' · '+s.lines.length+' lines</small></span><span class="sar" lang="ar" dir="rtl">'+esc(dv(s.ar))+'</span>'+(S.read[s.id]?'<span class="chk" aria-label="Read">'+CHECK+'</span>':'')+'</button>';
+    });
+    h+='</div>';
+    h+='<div class="sec">Syrian sayings</div><div class="wl say">';
+    SAYINGS.forEach(function(s,i){
+      var open=ST.say===i;
+      h+='<div class="wi"><button class="wh" data-a="sayopen" data-i="'+i+'" aria-expanded="'+open+'"><span class="wa" lang="ar" dir="rtl">'+esc(dv(s[0]))+'</span></button>';
+      if(open)h+='<div class="wd"><div class="top"><b class="tr" style="color:var(--fg)">'+esc(s[1])+'</b>'+snd(s[0],'say','sm')+'</div><p class="note" style="margin-top:0">Literally: '+esc(s[2])+'</p>'+(s[3]?'<p class="note" style="margin-top:0">'+esc(s[3])+'</p>':'')+'</div>';
+      h+='</div>';
+    });
+    h+='</div>';
+  }else{
+    var s=STORIES[ST.i];
+    h+='<button class="back" data-a="back">&larr; All stories</button>';
+    h+='<div class="panel"><div class="s-head"><h2>'+esc(s.t)+'</h2><span class="sar" lang="ar" dir="rtl">'+esc(dv(s.ar))+'</span></div>';
+    h+='<div class="row" style="margin-top:10px">'+sndBtn(plainStory(s),'listen','Listen')+'<button class="btn sm" data-a="eng" aria-pressed="'+ST.eng+'">Show English</button></div>';
+    h+='<div class="story">';
+    s.lines.forEach(function(ln,li){
+      h+='<p class="sent" lang="ar" dir="rtl">'+ln.w.map(function(w,wi){
+        var on=ST.sel&&ST.sel[0]===li&&ST.sel[1]===wi;
+        return '<button class="w'+(on?' on':'')+'" data-a="word" data-l="'+li+'" data-w="'+wi+'">'+esc(dv(w[0]))+'</button>';
+      }).join(' ')+'</p>';
+      if(ST.eng)h+='<p class="trl">'+esc(ln.en)+'</p>';
+    });
+    h+='</div>';
+    if(ST.sel){
+      var w=s.lines[ST.sel[0]].w[ST.sel[1]];
+      h+='<div class="gloss stick"><div class="g-top"><span class="ar" lang="ar" dir="rtl">'+esc(dv(w[0]))+'</span><span class="mn">'+esc(w[1])+'</span>'+snd(w[0],'word','sm')+'</div>';
+      h+=pills(w[2],'Also')+(w[3]?'<p class="note">'+esc(w[3])+'</p>':'')+'</div>';
+    }else{
+      h+='<div class="gloss stick muted">Tap any word to see what it means.</div>';
+    }
+    h+='<div class="row"><button class="btn primary" data-a="finish">'+(S.read[s.id]?'Done, back to stories':'Finish story')+'</button></div></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Games hub ---------- */
+var BACK='<button class="back" data-a="gback">&larr; All games</button>';
+var G={view:'menu'};
+var GAMES=[
+ {id:'match',t:'Match',d:'Link each English word to its Arabic meaning',ar:'وَصِّلْ'},
+ {id:'listen',t:'Listen and choose',d:'Hear a word, then pick what it means',ar:'اِسْمَعْ'},
+ {id:'fill',t:'Fill the gap',d:'Choose the missing word in a sentence',ar:'أَكْمِلْ'},
+ {id:'spell',t:'Spell it',d:'Build a word from its letters',ar:'اِبْنِ الكَلِمَة'},
+ {id:'build',t:'Build the sentence',d:'Put scattered words in order',ar:'رَتِّبْ'},
+ {id:'quiz',t:'Daily quiz',d:'Five questions a day to keep your streak',ar:'اِخْتِبَار'}
+];
+function gameIds(){return GAMES.map(function(g){return g.id;});}
+function routeHash(h){
+  if(h==='cards')h='topics';
+  if(gameIds().indexOf(h)>=0){tab='games';G.view=h;return;}
+  if(TABS.indexOf(h)>=0)tab=h;
+}
+function renderGames(){
+  if(G.view==='match')renderMatch();
+  else if(G.view==='listen')renderListen();
+  else if(G.view==='fill')renderFill();
+  else if(G.view==='spell')renderSpell();
+  else if(G.view==='build')renderBuild();
+  else if(G.view==='quiz')renderQuiz();
+  else{
+    var h='<p class="lead">Pick a game. Nothing plays until you tap a speaker button.</p><div class="slist">';
+    GAMES.forEach(function(g){h+='<button class="sitem" data-a="gopen" data-g="'+g.id+'"><span class="st"><b>'+esc(g.t)+'</b><small>'+esc(g.d)+'</small></span><span class="sar" lang="ar" dir="rtl">'+esc(dv(g.ar))+'</span></button>';});
+    h+='</div>';
+    $('#view').innerHTML=h;
+  }
+}
+
+/* ---------- Listen and choose ---------- */
+var Ls={qs:[],pos:0,score:0,picked:-1,state:'intro'};
+function startListen(){
+  var all=[];DECKS.forEach(function(d,di){d.cards.forEach(function(c){all.push({d:di,c:c});});});
+  var pick=lruOrder(all,function(x){return x.c[0];}).slice(0,8);
+  markUsed(pick.map(function(p){return p.c[0];}));
+  Ls.qs=pick.map(function(p,n){
+    var type=n%2===0?'meaning':'spelling';
+    var pool=all.filter(function(x){return x.c!==p.c&&x.d===p.d&&x.c[2]!==p.c[2]&&x.c[0]!==p.c[0];});
+    var ds=shuffle(pool,Math.random).slice(0,3);
+    var opts=shuffle([p].concat(ds),Math.random).map(function(x){return {t:type==='meaning'?x.c[2]:x.c[0],ok:x===p};});
+    return {type:type,c:p.c,opts:opts};
+  });
+  Ls.pos=0;Ls.score=0;Ls.picked=-1;Ls.state='play';
+}
+function bigPlay(text,act){
+  if(soundFail)return '<a class="bigplay" href="'+gurl(text)+'" target="_blank" rel="noopener" aria-label="Hear it on Google Translate">'+SPK+'</a>';
+  return '<button class="bigplay" data-a="'+act+'" aria-label="Play the word">'+SPK+'</button>';
+}
+function renderListen(){
+  var h=BACK;
+  if(Ls.state==='intro'){
+    h+='<div class="panel center"><div class="lbl">Listen and choose</div><h2 class="mt">Eight words, by ear</h2><p class="mt" style="color:var(--muted)">Tap the big button to hear a word, then pick what it means or how it is spelled. Nothing plays until you tap.</p><div class="row"><button class="btn primary" data-a="lstart">Start</button></div></div>';
+  }else if(Ls.state==='play'){
+    var q=Ls.qs[Ls.pos];
+    h+='<div class="dots">'+Ls.qs.map(function(_,i){return '<i class="'+(i<Ls.pos?'on':i===Ls.pos?'cur':'')+'"></i>';}).join('')+'</div>';
+    h+='<div class="panel"><div class="q-center"><div class="lbl">'+(q.type==='meaning'?'What does it mean?':'Which spelling did you hear?')+'</div>'+bigPlay(q.c[0],'lplay')+'</div><div class="opts">';
+    q.opts.forEach(function(o,i){
+      var cls='opt'+(q.type==='spelling'?' ar':'');
+      if(Ls.picked>=0){if(o.ok)cls+=' right';else if(i===Ls.picked)cls+=' wrong';}
+      h+='<button class="'+cls+'" data-a="lpick" data-i="'+i+'"'+(Ls.picked>=0?' disabled':'')+(q.type==='spelling'?' lang="ar"':'')+'>'+esc(q.type==='spelling'?dv(o.t):o.t)+'</button>';
+    });
+    h+='</div>';
+    if(Ls.picked>=0){
+      var good=q.opts[Ls.picked].ok;
+      h+='<p class="msg '+(good?'good':'bad')+'">'+(good?'Correct. ':'Not this time. ')+'<span lang="ar" style="font-family:var(--font-ar)">'+esc(dv(q.c[0]))+'</span> means "'+esc(q.c[2])+'".</p>';
+      h+='<div class="row"><button class="btn primary" data-a="lnext">'+(Ls.pos===Ls.qs.length-1?'See my score':'Next')+'</button></div>';
+    }
+    h+='</div>';
+  }else{
+    h+='<div class="panel center"><div class="lbl">Listening round</div><div class="score">'+Ls.score+' / '+Ls.qs.length+'</div><p style="color:var(--muted)">'+(Ls.score>=Ls.qs.length-1?'Sharp ears!':'Keep listening, it gets easier.')+'</p><div class="row"><button class="btn primary" data-a="lstart">Play again</button></div></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+
+/* ---------- Spell it ---------- */
+var Sp={qs:[],pos:0,score:0,state:'intro',tiles:[],placed:[],status:'idle',mist:0};
+function letters(w){return w.replace(HARAKAT,'').replace(/\s+/g,'').split('');}
+function spellSetup(){
+  var c=Sp.qs[Sp.pos],L=letters(c[0]),ident=L.map(function(_,i){return i;}).join(),idx=L.map(function(_,i){return i;}),tries=0;
+  do{shuffle(idx,Math.random);tries++;}while(tries<10&&idx.join()===ident);
+  Sp.tiles=idx;Sp.placed=[];Sp.status='idle';Sp.mist=0;
+}
+function startSpell(){
+  var all=[];DECKS.forEach(function(d){d.cards.forEach(function(c){var n=letters(c[0]).length;if(c[0].indexOf(' ')<0&&n>=3&&n<=7)all.push(c);});});
+  Sp.qs=lruOrder(all,function(c){return c[0];}).slice(0,6);markUsed(Sp.qs.map(function(c){return c[0];}));
+  Sp.pos=0;Sp.score=0;Sp.state='play';spellSetup();
+}
+function renderSpell(){
+  var h=BACK;
+  if(Sp.state==='intro'){
+    h+='<div class="panel center"><div class="lbl">Spell it</div><h2 class="mt">Build six words from their letters</h2><p class="mt" style="color:var(--muted)">Read the English meaning, then tap the letters in order, right to left. Nothing plays until you tap the speaker.</p><div class="row"><button class="btn primary" data-a="spstart">Start</button></div></div>';
+  }else if(Sp.state==='play'){
+    var c=Sp.qs[Sp.pos],L=letters(c[0]);
+    h+='<div class="dots">'+Sp.qs.map(function(_,i){return '<i class="'+(i<Sp.pos?'on':i===Sp.pos?'cur':'')+'"></i>';}).join('')+'</div>';
+    h+='<div class="panel"><div class="lbl">Spell this word</div><div class="big-en">'+esc(c[2])+'</div>';
+    h+='<div class="zone ans'+(Sp.status==='right'?' ok':Sp.status==='wrong'?' no':'')+'" style="justify-content:center"><span class="spelled" lang="ar" dir="rtl">'+esc(Sp.status==='right'?dv(c[0]):Sp.placed.map(function(i){return L[Sp.tiles[i]];}).join(''))+'</span></div>';
+    if(Sp.status!=='right'){
+      h+='<div class="tiles2">'+Sp.tiles.map(function(li,ti){var used=Sp.placed.indexOf(ti)>=0;return '<button class="tl" lang="ar" data-a="sptile" data-i="'+ti+'"'+(used?' disabled':'')+'>'+esc(L[li])+'</button>';}).join('')+'</div>';
+    }
+    if(Sp.status==='wrong')h+='<p class="msg bad">Not quite. Undo a letter and try again.</p>';
+    if(Sp.status==='right')h+='<p class="msg good">Correct. '+esc(c[1])+'</p>';
+    if(Sp.status==='right'){h+='<div class="row">'+sndBtn(c[0],'spell','Listen')+'<button class="btn primary" data-a="spnext">'+(Sp.pos===Sp.qs.length-1?'See my score':'Next')+'</button></div>';}
+    else{h+='<div class="row">'+sndBtn(c[0],'spell','Listen')+'<button class="btn" data-a="spundo"'+(Sp.placed.length?'':' disabled')+'>Undo</button><button class="btn sm" data-a="spshow">Show</button></div>';}
+    h+='</div>';
+  }else{
+    h+=confetti()+'<div class="panel center"><div class="lbl">Spell it</div><div class="score">'+Sp.score+' / '+Sp.qs.length+'</div><p style="color:var(--muted)">'+(Sp.score>=5?'Sharp spelling.':'Good effort. Every try helps.')+'</p><div class="row"><button class="btn primary" data-a="spstart">Play again</button></div></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Fill the gap ---------- */
+var Fg={qs:[],pos:0,score:0,picked:-1,state:'intro'};
+function startFill(){
+  var order=lruOrder(SENT.map(function(_,i){return i;}),function(i){return 's'+i;}).slice(0,6);
+  markUsed(order.map(function(i){return 's'+i;}));
+  var allWords=[];
+  SENT.forEach(function(s){s[0].split(' ').forEach(function(w){if(allWords.indexOf(w)<0)allWords.push(w);});});
+  Fg.qs=order.map(function(si){
+    var words=SENT[si][0].split(' ');
+    var idx=[];words.forEach(function(w,i){if(w.replace(HARAKAT,'').length>=3)idx.push(i);});
+    var gi=idx.length?idx[Math.floor(Math.random()*idx.length)]:Math.floor(Math.random()*words.length);
+    var ans=words[gi];
+    var pool=allWords.filter(function(w){return words.indexOf(w)<0;});
+    var ds=shuffle(pool,Math.random).slice(0,3);
+    var opts=shuffle([ans].concat(ds),Math.random).map(function(w){return {t:w,ok:w===ans};});
+    return {si:si,gi:gi,words:words,opts:opts};
+  });
+  Fg.pos=0;Fg.score=0;Fg.picked=-1;Fg.state='play';
+}
+function renderFill(){
+  var h=BACK;
+  if(Fg.state==='intro'){
+    h+='<div class="panel center"><div class="lbl">Fill the gap</div><h2 class="mt">Six sentences, one missing word each</h2><p class="mt" style="color:var(--muted)">Read the English hint, then choose the Arabic word that completes the sentence.</p><div class="row"><button class="btn primary" data-a="fstart">Start</button></div></div>';
+  }else if(Fg.state==='play'){
+    var q=Fg.qs[Fg.pos];
+    h+='<div class="dots">'+Fg.qs.map(function(_,i){return '<i class="'+(i<Fg.pos?'on':i===Fg.pos?'cur':'')+'"></i>';}).join('')+'</div>';
+    h+='<div class="panel"><div class="lbl">Hint</div><div class="big-en">'+esc(SENT[q.si][1])+'</div>';
+    h+='<div class="gapline" lang="ar" dir="rtl">'+q.words.map(function(w,i){
+      if(i!==q.gi)return '<span>'+esc(dv(w))+'</span>';
+      if(Fg.picked<0)return '<span class="blank">&nbsp;</span>';
+      var pk=q.opts[Fg.picked];
+      return '<span class="blank '+(pk.ok?'ok':'no')+'">'+esc(dv(pk.t))+'</span>';
+    }).join(' ')+'</div><div class="opts">';
+    q.opts.forEach(function(o,i){
+      var cls='opt ar';
+      if(Fg.picked>=0){if(o.ok)cls+=' right';else if(i===Fg.picked)cls+=' wrong';}
+      h+='<button class="'+cls+'" lang="ar" data-a="fpick" data-i="'+i+'"'+(Fg.picked>=0?' disabled':'')+'>'+esc(dv(o.t))+'</button>';
+    });
+    h+='</div>';
+    if(Fg.picked>=0){
+      var good=q.opts[Fg.picked].ok;
+      h+='<p class="msg '+(good?'good':'bad')+'">'+(good?'Correct.':'Not this time. The missing word is <span lang="ar" style="font-family:var(--font-ar)">'+esc(dv(q.words[q.gi]))+'</span>.')+'</p>';
+      h+='<div class="row">'+sndBtn(SENT[q.si][0],'fsay','Listen')+'<button class="btn primary" data-a="fnext">'+(Fg.pos===Fg.qs.length-1?'See my score':'Next')+'</button></div>';
+    }
+    h+='</div>';
+  }else{
+    h+='<div class="panel center"><div class="lbl">Fill the gap</div><div class="score">'+Fg.score+' / '+Fg.qs.length+'</div><p style="color:var(--muted)">'+(Fg.score>=Fg.qs.length-1?'Excellent reading.':'Good effort. Try another round.')+'</p><div class="row"><button class="btn primary" data-a="fstart">Play again</button></div></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Match game ---------- */
+var M={deck:-1,pairs:[],left:[],right:[],matched:{},selL:-1,selR:-1,wrong:null,lock:false,mistakes:0,done:false};
+function newMatch(){
+  var pool=[];
+  DECKS.forEach(function(d,di){if(M.deck<0||M.deck===di){d.cards.forEach(function(c){pool.push(c);});}});
+  pool=lruOrder(pool,function(c){return c[0];});
+  var pairs=[],seenEn={},seenAr={};
+  for(var i=0;i<pool.length&&pairs.length<6;i++){
+    var c=pool[i];
+    if(seenEn[c[2]]||seenAr[c[0]]||c[2].length>28)continue;
+    seenEn[c[2]]=1;seenAr[c[0]]=1;pairs.push(c);
+  }
+  M.pairs=pairs;markUsed(pairs.map(function(c){return c[0];}));
+  var ids=pairs.map(function(_,i){return i;});
+  M.left=shuffle(ids.slice(),Math.random);
+  M.right=shuffle(ids.slice(),Math.random);
+  M.matched={};M.selL=-1;M.selR=-1;M.wrong=null;M.lock=false;M.mistakes=0;M.done=false;
+}
+function mListen(p){
+  var t=M.pairs[p][0];
+  if(soundFail)return '<a class="snd sm" href="'+gurl(t)+'" target="_blank" rel="noopener" aria-label="Hear it on Google Translate">'+SPK+'</a>';
+  return '<button class="snd sm" data-a="mspeak" data-p="'+p+'" aria-label="Listen to this word">'+SPK+'</button>';
+}
+function renderMatch(){
+  if(!M.pairs.length)newMatch();
+  var n=M.pairs.length,got=Object.keys(M.matched).length;
+  var opts=[['All topics',-1]].concat(DECKS.map(function(d,i){return [d.name,i];}));
+  var h=BACK+'<div class="chips">'+opts.map(function(x){return '<button class="chipb'+(M.deck===x[1]?' on':'')+'" data-a="mdeck" data-i="'+x[1]+'">'+esc(x[0])+'</button>';}).join('')+'</div>';
+  h+='<div class="meter"><div class="meter-l"><span>Matched</span><b>'+got+' / '+n+'</b></div><div class="bar"><i style="width:'+(got/n*100)+'%"></i></div></div>';
+  h+='<p class="lead" style="margin-bottom:12px">Tap an English word, then its Arabic meaning.</p>';
+  h+='<div class="mgrid"><div class="mcol">';
+  M.left.forEach(function(p,pos){
+    var cls='mi';
+    if(M.matched[p])cls+=' ok';else if(M.wrong&&M.wrong.l===pos)cls+=' no';else if(M.selL===pos)cls+=' sel';
+    h+='<button class="'+cls+'" data-a="mL" data-i="'+pos+'"'+(M.matched[p]?' disabled':'')+'>'+esc(M.pairs[p][2])+'</button>';
+  });
+  h+='</div><div class="mcol">';
+  M.right.forEach(function(p,pos){
+    var cls='mi ar';
+    if(M.matched[p])cls+=' ok';else if(M.wrong&&M.wrong.r===pos)cls+=' no';else if(M.selR===pos)cls+=' sel';
+    h+='<div class="mrow"><button class="'+cls+'" lang="ar" data-a="mR" data-i="'+pos+'"'+(M.matched[p]?' disabled':'')+'>'+esc(dv(M.pairs[p][0]))+'</button>'+mListen(p)+'</div>';
+  });
+  h+='</div></div>';
+  if(M.done){
+    h+=confetti()+'<div class="panel center mt"><h2>All matched</h2><p class="mt" style="color:var(--muted)">'+(M.mistakes===0?'No mistakes. Excellent!':M.mistakes+(M.mistakes===1?' mistake':' mistakes')+' this round.')+'</p><div class="row"><button class="btn primary" data-a="mnew">New round</button></div></div>';
+  }
+  $('#view').innerHTML=h;
+}
+
+/* ---------- Routing and events ---------- */
+var TABS=['topics','stories','games'];
+var tab='topics';
+function render(){
+  document.querySelectorAll('.tab').forEach(function(b){
+    if(b.getAttribute('data-tab')===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  if(tab==='topics')renderTopics();
+  else if(tab==='games')renderGames();
+  else renderStories();
+}
+function go(t){
+  if(TABS.indexOf(t)<0)t='topics';
+  var changed=t!==tab;tab=t;
+  try{if(location.hash!=='#'+t)location.hash=t;}catch(e){}
+  render();
+  if(changed){try{window.scrollTo(0,0);}catch(e){}}
+}
+var MODE_LABEL={light:'Vowel marks: light',full:'Vowel marks: full',none:'Vowel marks: off'};
+function syncPrefs(){
+  $('#pHar').textContent=MODE_LABEL[S.prefs.mode];
+  $('#pHar').setAttribute('aria-pressed',String(S.prefs.mode!=='none'));
+  $('#pTr').setAttribute('aria-pressed',String(S.prefs.tr));
+}
+$('#pHar').addEventListener('click',function(){
+  S.prefs.mode=S.prefs.mode==='light'?'full':S.prefs.mode==='full'?'none':'light';
+  save();syncPrefs();render();
+});
+$('#pTr').addEventListener('click',function(){S.prefs.tr=!S.prefs.tr;save();syncPrefs();render();});
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-tab'));});});
+window.addEventListener('hashchange',function(){var t=location.hash.replace('#','');if(TABS.indexOf(t)>=0&&t!==tab){tab=t;render();}});
+
+$('#view').addEventListener('input',function(e){if(e.target&&e.target.id==='q'){T.q=e.target.value;T.so='';var hb=$('#homebody');if(hb)hb.innerHTML=homeBody();}});
+$('#view').addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;
+  var a=el.getAttribute('data-a');
+  if(a==='topen'){T.i=+el.getAttribute('data-i');T.view='topic';T.open=-1;renderTopics();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='thome'){T.view='home';renderTopics();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='wopen'){var wi=+el.getAttribute('data-i');T.open=(T.open===wi)?-1:wi;renderTopics();}
+  else if(a==='study'){buildQueue(T.i);T.view='study';renderTopics();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='mix'){buildQueue(-1);T.view='study';renderTopics();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='cback'){T.view=C.scope<0?'home':'topic';renderTopics();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='tmatch'){M.deck=T.i;newMatch();G.view='match';go('games');}
+  else if(a==='flip'){C.flipped=true;renderCards();}
+  else if(a==='again'){countReview();var r1=C.queue.shift(),k1=ck(r1[0],r1[1]);S.card[k1]={b:1,t:Date.now()};C.lapsed[k1]=1;save();C.queue.splice(Math.min(3,C.queue.length),0,r1);C.flipped=false;renderCards();}
+  else if(a==='got'){countReview();var r2=C.queue.shift(),k2=ck(r2[0],r2[1]),e2=S.card[k2];
+    if(C.lapsed[k2]){S.card[k2]={b:Math.max(1,e2?e2.b:1),t:Date.now()};}
+    else{S.card[k2]={b:Math.min(4,(e2?e2.b:0)+1),t:Date.now()};}
+    save();C.flipped=false;if(!C.queue.length)C.state='done';renderCards();}
+  else if(a==='next'){buildQueue(C.scope);renderCards();}
+  else if(a==='practice'){buildQueue(C.scope,true);renderCards();}
+  else if(a==='sopen'){var kk=el.getAttribute('data-k');T.so=(T.so===kk)?'':kk;$('#homebody').innerHTML=homeBody();}
+  else if(a==='sayopen'){var si=+el.getAttribute('data-i');ST.say=(ST.say===si)?-1:si;renderStories();}
+  else if(a==='spstart'){startSpell();renderSpell();}
+  else if(a==='sptile'){if(Sp.status==='right')return;var ti=+el.getAttribute('data-i');if(Sp.placed.indexOf(ti)<0){Sp.placed.push(ti);Sp.status='idle';var c0=Sp.qs[Sp.pos],L0=letters(c0[0]);
+      if(Sp.placed.length===L0.length){var got=Sp.placed.map(function(t){return L0[Sp.tiles[t]];}).join('');if(got===L0.join('')){Sp.status='right';if(Sp.mist===0)Sp.score++;}else{Sp.status='wrong';Sp.mist++;}}
+    }
+    // tiles hold indexes into letters; placed holds tile positions
+    renderSpell();}
+  else if(a==='spundo'){Sp.placed.pop();Sp.status='idle';renderSpell();}
+  else if(a==='spshow'){Sp.placed=Sp.tiles.map(function(_,i){return i;}).sort(function(x,y){return Sp.tiles[x]-Sp.tiles[y];});Sp.status='right';Sp.mist=9;renderSpell();}
+  else if(a==='spnext'){if(Sp.pos===Sp.qs.length-1){Sp.state='done';markPracticed();}else{Sp.pos++;spellSetup();}renderSpell();}
+  else if(a==='speak'){
+    var k=el.getAttribute('data-k');
+    if(k==='card'&&C.cur)speak(C.cur[0]);
+    else if(k==='wl'&&T.open>=0)speak(DECKS[T.i].cards[T.open][0]);
+    else if(k==='wod'){var rr=refs(-1),ww=rr[hash('wod-'+today())%rr.length];speak(cardOf(ww)[0]);}
+    else if(k==='sr'&&T.so){var pp=T.so.split(':');speak(DECKS[+pp[0]].cards[+pp[1]][0]);}
+    else if(k==='say'&&ST.say>=0)speak(SAYINGS[ST.say][0]);
+    else if(k==='spell'&&Sp.qs[Sp.pos])speak(Sp.qs[Sp.pos][0]);
+    else if(k==='sent')speak(SENT[B.order[B.pos]][0]);
+    else if(k==='q')speak(Q.qs[Q.pos].c[0]);
+    else if(k==='word'&&ST.sel)speak(STORIES[ST.i].lines[ST.sel[0]].w[ST.sel[1]][0]);
+    else if(k==='fsay')speak(SENT[Fg.qs[Fg.pos].si][0]);
+    else if(k==='listen')speakSeq(STORIES[ST.i].lines.map(function(l){return l.w.map(function(w){return w[0];}).join(' ');}));
+  }
+  else if(a==='gopen'){G.view=el.getAttribute('data-g');if(G.view==='listen')Ls.state='intro';if(G.view==='fill')Fg.state='intro';if(G.view==='spell')Sp.state='intro';renderGames();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='gback'){G.view='menu';renderGames();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='mspeak'){speak(M.pairs[+el.getAttribute('data-p')][0]);}
+  else if(a==='lstart'){startListen();renderListen();}
+  else if(a==='lplay'){speak(Ls.qs[Ls.pos].c[0]);}
+  else if(a==='lpick'){if(Ls.picked<0){Ls.picked=+el.getAttribute('data-i');if(Ls.qs[Ls.pos].opts[Ls.picked].ok)Ls.score++;renderListen();}}
+  else if(a==='lnext'){if(Ls.pos===Ls.qs.length-1){Ls.state='done';markPracticed();}else{Ls.pos++;Ls.picked=-1;}renderListen();}
+  else if(a==='fstart'){startFill();renderFill();}
+  else if(a==='fpick'){if(Fg.picked<0){Fg.picked=+el.getAttribute('data-i');if(Fg.qs[Fg.pos].opts[Fg.picked].ok)Fg.score++;renderFill();}}
+  else if(a==='fnext'){if(Fg.pos===Fg.qs.length-1){Fg.state='done';markPracticed();}else{Fg.pos++;Fg.picked=-1;}renderFill();}
+  else if(a==='mdeck'){M.deck=+el.getAttribute('data-i');newMatch();renderMatch();}
+  else if(a==='mnew'){newMatch();renderMatch();}
+  else if(a==='mL'||a==='mR'){
+    if(M.lock||M.done)return;
+    var pos=+el.getAttribute('data-i');
+    if(a==='mL'){M.selL=(M.selL===pos)?-1:pos;}
+    else{M.selR=(M.selR===pos)?-1:pos;}
+    if(M.selL>=0&&M.selR>=0){
+      var pl=M.left[M.selL],pr=M.right[M.selR];
+      if(pl===pr){
+        M.matched[pl]=1;M.selL=-1;M.selR=-1;
+        if(Object.keys(M.matched).length===M.pairs.length){M.done=true;markPracticed();}
+        renderMatch();
+      }else{
+        M.mistakes++;M.wrong={l:M.selL,r:M.selR};M.lock=true;renderMatch();
+        setTimeout(function(){M.wrong=null;M.selL=-1;M.selR=-1;M.lock=false;if(tab==='games'&&G.view==='match')renderMatch();},700);
+      }
+    }else{renderMatch();}
+  }
+  else if(a==='place'){var w=+el.getAttribute('data-w');B.bank=B.bank.filter(function(x){return x!==w;});B.placed.push(w);B.status='idle';renderBuild();}
+  else if(a==='unplace'){var w2=+el.getAttribute('data-w');B.placed=B.placed.filter(function(x){return x!==w2;});B.bank.push(w2);B.status='idle';renderBuild();}
+  else if(a==='resetsent'){B.bank=B.bank.concat(B.placed);B.placed=[];B.status='idle';renderBuild();}
+  else if(a==='check'){
+    var ok=B.placed.map(function(i){return B.words[i];}).join(' ')===B.words.join(' ');
+    B.status=ok?'right':'wrong';
+    if(ok){countReview();markUsed(['s'+B.order[B.pos]]);}
+    renderBuild();
+  }
+  else if(a==='showans'){B.bank=[];B.placed=B.words.map(function(_,i){return i;});B.status='right';renderBuild();}
+  else if(a==='nextsent'){B.pos++;startSentence();renderBuild();}
+  else if(a==='startq'){startQuiz(el.getAttribute('data-m'));renderQuiz();}
+  else if(a==='pick'){if(Q.picked<0){Q.picked=+el.getAttribute('data-i');if(Q.qs[Q.pos].opts[Q.picked].ok)Q.score++;renderQuiz();}}
+  else if(a==='nextq'){
+    if(Q.pos===Q.qs.length-1){
+      Q.state='done';
+      if(Q.mode==='daily'){S.daily={date:today(),score:Q.score};save();}
+      markPracticed();
+    }else{Q.pos++;Q.picked=-1;}
+    renderQuiz();
+  }
+  else if(a==='gocards'){Q.state='intro';T.view='home';go('topics');}
+  else if(a==='open'){ST.i=+el.getAttribute('data-i');ST.view='read';ST.sel=null;renderStories();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='back'){ST.view='list';ST.sel=null;renderStories();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='finish'){
+    S.read[STORIES[ST.i].id]=1;save();markPracticed();
+    ST.view='list';ST.sel=null;renderStories();try{window.scrollTo(0,0);}catch(e){}
+  }
+  else if(a==='eng'){ST.eng=!ST.eng;renderStories();}
+  else if(a==='word'){ST.sel=[+el.getAttribute('data-l'),+el.getAttribute('data-w')];renderStories();}
+});
+
+/* ---------- Start ---------- */
+load();
+syncPrefs();
+renderStreak();
+var h0=location.hash.replace('#','');
+routeHash(h0);
+render();
+/* warm the audio bank in the background so the first tap is instant */
+try{loadBank().catch(function(){});}catch(e){}
+})();
+</script>
+
+</body>
+</html>
