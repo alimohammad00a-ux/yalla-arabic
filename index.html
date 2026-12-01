@@ -4983,7 +4983,7 @@ function stopAll(){
   try{if(node){node.onended=null;node.stop();node=null;}}catch(e){}
   try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}
 }
-function playClip(text,done,fail){
+function playClip(text,done,fail,tight){
   var c=audioCtx();
   if(!c){fail();return;}
   var tok=++clipTok;
@@ -4996,7 +4996,7 @@ function playClip(text,done,fail){
     var n=c.createBufferSource();
     n.buffer=buf;n.connect(c.destination);
     n.onended=function(){if(tok===clipTok&&node===n){node=null;if(done)done();}};
-    node=n;n.start(0);
+    node=n;if(tight&&buf.duration>0.7)n.start(0,0.09,buf.duration-0.09-0.2);else n.start(0);
   }).catch(function(){if(tok===clipTok)fail();});
 }
 function speak(text){
@@ -5004,6 +5004,10 @@ function speak(text){
   playClip(text,null,function(){speakDevice(text);});
 }
 function endSeq(){Seqing=false;if(tab==='stories'&&ST.view==='read')renderStories();}
+function warm(text){
+  try{var c=audioCtx();if(!c)return;var key=fnv(text);if(DEC[key])return;
+  loadBank().then(function(){var e=IDX[key];if(!e||DEC[key])return;return clipBytes(e).then(function(raw){return decodeBuf(c,raw);}).then(function(b){DEC[key]=b;});}).catch(function(){});}catch(e){}
+}
 function speakSeq(texts){
   stopAll();
   var my=seqId,i=0;Seqing=true;
@@ -5012,7 +5016,8 @@ function speakSeq(texts){
     if(my!==seqId)return;
     if(i>=texts.length){endSeq();return;}
     var t=texts[i++];
-    playClip(t,function(){setTimeout(next,250);},function(){speakDevice(texts.join('. '));});
+    if(texts[i])warm(texts[i]);if(texts[i+1])warm(texts[i+1]);
+    playClip(t,function(){setTimeout(next,90);},function(){speakDevice(texts.join('. '));},true);
   })();
 }
 function speakDevice(text){
@@ -5656,7 +5661,7 @@ $('#view').addEventListener('click',function(e){
     renderQuiz();
   }
   else if(a==='gocards'){Q.state='intro';T.view='home';go('topics');}
-  else if(a==='open'){ST.i=+el.getAttribute('data-i');ST.view='read';ST.sel=null;renderStories();try{window.scrollTo(0,0);}catch(e){}}
+  else if(a==='open'){ST.i=+el.getAttribute('data-i');ST.view='read';ST.sel=null;STORIES[ST.i].lines.forEach(function(l){warm(l.w.map(function(w){return w[0];}).join(' '));});renderStories();try{window.scrollTo(0,0);}catch(e){}}
   else if(a==='back'){ST.view='list';ST.sel=null;renderStories();try{window.scrollTo(0,0);}catch(e){}}
   else if(a==='finish'){
     S.read[STORIES[ST.i].id]=1;save();markPracticed();
